@@ -1,0 +1,156 @@
+export const IMG = {
+  // Pema Gyamtsho / Unsplash: https://unsplash.com/photos/ABPgLCrFECs
+  buddha: "/images/buddha-dordenma.jpg",
+  hero: "https://images.unsplash.com/photo-1637552588842-6eb9ddef76e9?auto=format&fit=crop&w=2200&q=88",
+  river:
+    "https://images.unsplash.com/photo-1637826134825-e54e98a9bce7?auto=format&fit=crop&w=2200&q=88",
+  story:
+    "https://images.unsplash.com/photo-1769967359432-71ae8e3beaae?auto=format&fit=crop&w=1800&q=88",
+  festival:
+    "https://images.unsplash.com/photo-1585904194096-15ef66ccd234?auto=format&fit=crop&w=2200&q=88",
+  paro: "https://images.unsplash.com/photo-1638246439638-b37095b34879?auto=format&fit=crop&w=1000&q=86",
+  thimphu:
+    "https://images.unsplash.com/photo-1665730808817-c8711d695278?auto=format&fit=crop&w=1000&q=86",
+  punakha:
+    "https://images.unsplash.com/photo-1769726382906-d0b7726f52c6?auto=format&fit=crop&w=1000&q=86",
+  bumthang:
+    "https://images.unsplash.com/photo-1584003734930-b12779f66351?auto=format&fit=crop&w=1000&q=86",
+  tiger:
+    "https://images.unsplash.com/photo-1753541042487-b3652f1a3f64?auto=format&fit=crop&w=1400&q=88",
+  village:
+    "https://images.unsplash.com/photo-1638245771029-9bdb1e3e7a01?auto=format&fit=crop&w=1400&q=88",
+  valley:
+    "https://images.unsplash.com/photo-1579611554253-fcee61e1e5a8?auto=format&fit=crop&w=1400&q=88",
+  people:
+    "https://images.unsplash.com/photo-1689794230070-a63fbcab9f96?auto=format&fit=crop&w=1400&q=88",
+};
+
+export const destinations = [
+  ["Paro", IMG.paro],
+  ["Thimphu", IMG.thimphu],
+  ["Punakha", IMG.punakha],
+  ["Bumthang", IMG.bumthang],
+];
+export const journeys = [
+  {
+    title: "The Essence of Bhutan",
+    meta: "9 days · Paro, Thimphu & Punakha",
+    text: "An unhurried introduction to ancient valleys, generous tables and living tradition.",
+    image: IMG.tiger,
+  },
+  {
+    title: "Valleys & Living Traditions",
+    meta: "12 days · West to central Bhutan",
+    text: "Follow quiet roads eastward through forest passes and deeply rooted communities.",
+    image: IMG.village,
+  },
+  {
+    title: "Bhutan at Your Own Pace",
+    meta: "10 days · A private, slow journey",
+    text: "Longer stays, gentle walks and meaningful encounters, shaped around your rhythm.",
+    image: IMG.valley,
+  },
+];
+
+export const articles = [
+  {
+    cat: "Travel Stories",
+    title: "The road east: notes from Bhutan’s quiet valleys",
+    date: "18 March 2025",
+    image: IMG.village,
+  },
+  {
+    cat: "Good Questions",
+    title: "When is the best time to visit Bhutan?",
+    date: "06 February 2025",
+    image: IMG.valley,
+  },
+  {
+    cat: "HyperLocal",
+    title: "Patterns of place: meeting Bhutan’s weavers",
+    date: "24 January 2025",
+    image: IMG.people,
+  },
+];
+
+export const routeInfo: Record<string, { title: string; eyebrow: string; intro: string; image: string }> =
+  {
+    "/about/": {
+      title: "Journeys shaped by people",
+      eyebrow: "About Immerse Bhutan",
+      intro:
+        "We believe the finest way to know Bhutan is through those who call it home—and through the time and attention that meaningful travel deserves.",
+      image: IMG.people,
+    },
+    "/explore-bhutan/": {
+      title: "A kingdom of many valleys",
+      eyebrow: "Explore Bhutan",
+      intro:
+        "Each valley has its own rhythm, stories and relationship with the land. Begin your journey through four distinct places.",
+      image: IMG.hero,
+    },
+    "/experiences/": {
+      title: "The Bhutan within Bhutan",
+      eyebrow: "Authentic experiences",
+      intro:
+        "Meet makers, walk ancient trails, share local tables and experience traditions as part of everyday life.",
+      image: IMG.festival,
+    },
+    "/journeys/": {
+      title: "Journeys through the kingdom",
+      eyebrow: "Travel your way",
+      intro:
+        "Thoughtful starting points, each one refined around your curiosity, pace and idea of a remarkable journey.",
+      image: IMG.tiger,
+    },
+    "/travel-journal/": {
+      title: "Stories from Bhutan",
+      eyebrow: "The travel journal",
+      intro: "Field notes, practical answers and local voices from across the kingdom.",
+      image: IMG.village,
+    },
+    "/sustainability/": {
+      title: "Travel thoughtfully",
+      eyebrow: "Our philosophy",
+      intro: "Travel is a privilege. We seek a gentler, more reciprocal way to experience Bhutan.",
+      image: IMG.valley,
+    },
+    "/trade-partners/": {
+      title: "Your Bhutan DMC partner",
+      eyebrow: "Trade partners",
+      intro:
+        "Local knowledge, responsive operations and imaginative journey design for specialist travel partners.",
+      image: IMG.paro,
+    },
+    "/contact/": {
+      title: "Begin a conversation",
+      eyebrow: "Contact us",
+      intro:
+        "Tell us what draws you to Bhutan. We will listen, ask good questions and begin shaping your journey.",
+      image: IMG.river,
+    },
+  };
+
+export const experienceNames = [
+  "A morning at the farmers’ market",
+  "Stories in the weaving room",
+  "Walk to the Tiger’s Nest",
+  "A village kitchen table",
+  "Inside a valley festival",
+  "Forest bathing in Bumthang",
+  "Archery with local friends",
+  "Prayer flags and mountain paths",
+  "The art of Bhutanese painting",
+  "Farmhouse life in Punakha",
+  "An evening of folk stories",
+  "Across the Dochula Pass",
+];
+
+
+export function slugify(value: string) {
+  return value.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function journalHref(article: (typeof articles)[number]) {
+  return `/travel-journal/${slugify(article.cat)}/${slugify(article.title)}/`;
+}

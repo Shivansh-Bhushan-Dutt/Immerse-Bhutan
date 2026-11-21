@@ -1,0 +1,31 @@
+# Dependencies and generated output
+node_modules/
+.next/
+dist/
+build/
+.cache/
+.npm-cache/
+.turbo/
+.vercel/
+coverage/
+*.tsbuildinfo
+
+# Local environment files and private keys
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private locally saved enquiries and newsletter submissions
+/backend/data/
+
+# Temporary files, logs and operating-system metadata
+.tmp*
+tmp/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
