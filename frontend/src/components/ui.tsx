@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 export { default as Link } from "next/link";
 export const Arrow = () => <span aria-hidden="true">↗</span>;
@@ -21,12 +22,14 @@ export const Button = ({
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label="Immerse Bhutan home">
-      <svg viewBox="0 0 80 28" aria-hidden="true">
-        <path d="M5 22c13-2 20-15 33-13 9 1 14 10 23 8 5-1 8-5 14-7M18 19c8-1 12-8 20-7 7 0 11 6 17 6" />
-        <circle cx="40" cy="4" r="2" />
-      </svg>
-      <strong>IMMERSE</strong>
-      <span>BHUTAN</span>
+      <Image
+        src="/logo.png"
+        alt="Immerse Bhutan"
+        width={2574}
+        height={1166}
+        sizes="(max-width: 760px) 124px, (max-width: 1024px) 145px, (max-width: 1280px) 104px, 145px"
+        preload
+      />
     </Link>
   );
 }

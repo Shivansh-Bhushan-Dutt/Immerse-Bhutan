@@ -11,14 +11,13 @@ function HeroArt() {
     <section className="hero-art">
       <img
         className="hero-image"
-        src={IMG.hero}
+        src="/Banner.png"
         alt="A Bhutanese monastery in a Himalayan valley"
         fetchPriority="high"
       />
       <div className="hero-copy">
-        <span>Journeys into the last Himalayan kingdom</span>
         <h1>Curators</h1>
-        <p>OF MEANINGFUL BHUTAN JOURNEYS</p>
+        <p>of INTERESTING TRAVEL STORIES</p>
       </div>
     </section>
   );
@@ -31,14 +30,14 @@ export function Home() {
       <section className="manifesto">
         <img
           className="manifesto-image"
-          src={IMG.river}
+          src="/Texture.png"
           alt="A river and prayer-flag bridge in a Bhutanese valley"
           loading="lazy"
           decoding="async"
         />
         <p>
-          If you believe a journey should take you beyond the familiar,
-          <br />
+          If you are an explorer and drawn to the magic of the Himalayas,<br /> If travel is a fresh choice where rare encounters find you,<br />If you are drawn to the art of doing less and observing more,<br /> If your heart longs for moments of stillness making time yours,<br /> Then come, discover an exuberant expression of Bhutan, for the world, Bhutan, make it yours! 
+          <br /><br />
           <em>Then come, discover Bhutan with us.</em>
         </p>
       </section>
@@ -48,13 +47,13 @@ export function Home() {
       >
         <div className="shade" />
         <div className="story-copy">
-          <span className="eyebrow light">How it began</span>
+          <span className="eyebrow light">Bhutan with Immerse </span>
           <h2>Our Story</h2>
           <p>
-            Immerse Bhutan grew from a belief that the most rewarding journeys are personal,
-            thoughtful and rooted in local knowledge.
+            Of all the Himalayan countries, Bhutan holds a rare allure for travellers drawn to the romance of the past and the charm of a world that moves at its own pace. 
+            <br />Begin to discover Bhutan through the people, places and encounters that make it so special. 
           </p>
-          <Button href="/about/">Read our story</Button>
+          <Button href="/about/">Read Our Story</Button>
         </div>
       </section>
       <TravelIdeas />
