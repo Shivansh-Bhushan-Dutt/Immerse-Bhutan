@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { IMG, destinations } from "@/data/site";
-import { Arrow, Button, Link } from "../ui";
+import { Button, Link } from "../ui";
 import { Journal } from "../journal";
 import { Newsletter } from "../newsletter";
 import { TravelIdeas } from "../travel-ideas";
@@ -54,21 +54,21 @@ export function Home() {
             Of all the Himalayan countries, Bhutan holds a rare allure for travellers drawn to the romance of the past and the charm of a world that moves at its own pace. 
             <br />Begin to discover Bhutan through the people, places and encounters that make it so special. 
           </p>
-          <Button href="/about/">Read Our Story</Button>
+          <Button href="/about/">Read More</Button>
         </div>
       </section>
       <TravelIdeasOverview />
       <TravelIdeas />
       <section className="destination-section section-pad dark-section">
         <div className="destination-intro">
-          <span className="eyebrow light">Destinations</span>
-          {/* <h2>Explore Bhutan</h2> */}
+          {/* <span className="eyebrow light">Destinations</span> */}
+          <h2>Destinations</h2>
           <p>
             We invite you to discover Bhutan with us, exploring its Himalayan landscapes, ancient monasteries, vibrant festivals and living traditions through thoughtfully curated journeys 
             and authentic encounters that bring you closer to the heart of this remarkable kingdom.
           </p>
           <Link href="/explore-bhutan/">
-            Explore all <Arrow />
+            Explore All 
           </Link>
         </div>
         <div className="destination-grid">
@@ -92,11 +92,9 @@ export function Home() {
       >
         <div className="shade" />
         <div>
-          <span className="eyebrow light">Meet the kingdom</span>
+          {/* <span className="eyebrow light">Meet the kingdom</span> */}
           <h2>
-            Authentic Travel
-            <br />
-            Experiences
+            Authentic Travel Experiences
           </h2>
           <p>
             Step beyond the familiar and discover the other side of Bhutan with Immerse. You will be amazed as you move from ancient traditions and sacred journeys to intimate cultural encounters. 

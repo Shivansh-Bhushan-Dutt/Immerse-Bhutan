@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { IMG, destinations, journeys, articles, experienceNames, routeInfo, slugify, journalHref } from "@/data/site";
 import { detailRoutes, getPageInfo, travelIdeas } from "@/data/routes";
-import { Arrow, Button, Link } from "../ui";
+import { Button, Link } from "../ui";
 import { Journal } from "../journal";
 import { Newsletter } from "../newsletter";
 import { FormBlock } from "../forms/enquiry-form";
@@ -88,7 +88,7 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
               <h3>{item.title}</h3>
               {item.text && kind === "journeys" && <p>{item.text}</p>}
               <b>
-                Discover <Arrow />
+                Discover
               </b>
             </Link>
           ))}
@@ -109,7 +109,7 @@ export function TravelIdeasPage() {
           {travelIdeas.map(([title, intro, image]) => (
             <Link className="listing-item" key={title} href={`/travel-ideas/${slugify(title)}/`}>
               <div><img loading="lazy" decoding="async" src={image} alt={`${title} travel in Bhutan`} /></div>
-              <h3>{title}</h3><p>{intro}</p><b>Discover <Arrow /></b>
+              <h3>{title}</h3><p>{intro}</p><b>Discover</b>
             </Link>
           ))}
         </div>

@@ -15,7 +15,7 @@ export const Button = ({
 }) => (
   <Link href={href} className={`button ${light ? "button-light" : ""}`}>
     {children}
-    <Arrow />
+    {/* <Arrow /> */}
   </Link>
 );
 

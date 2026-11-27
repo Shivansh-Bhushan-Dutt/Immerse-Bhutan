@@ -1,5 +1,5 @@
 import { articles, journalHref } from "@/data/site";
-import { Arrow, Button, Link } from "./ui";
+import { Button, Link } from "./ui";
 
 export function Journal() {
   return (
@@ -25,7 +25,7 @@ export function Journal() {
               </div>
               <h3>{a.title}</h3>
               <span className="read-link">
-                Read story <Arrow />
+                Read story 
               </span>
             </Link>
           </article>

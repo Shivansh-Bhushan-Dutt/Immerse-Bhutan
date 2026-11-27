@@ -1,4 +1,4 @@
-import { Arrow, Button, Link } from "./ui";
+import { Button, Link } from "./ui";
 
 const journeyStyles = [
   {
@@ -34,7 +34,7 @@ export function TravelIdeasOverview() {
         </p>
         <Button href="/travel-ideas/">Explore More</Button>
         <Link className="travel-ideas-question" href="/travel-journal/good-questions/">
-          Have a good travel question? Explore our travel insights or ask us. <Arrow />
+          Have a good travel question? Explore our travel insights or ask us.
         </Link>
       </div>
       <div className="journey-style-list">

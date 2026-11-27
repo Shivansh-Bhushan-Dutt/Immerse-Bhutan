@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { submitForm } from "@/lib/api";
-import { Arrow, Button, Link } from "../ui";
+import { Button, Link } from "../ui";
 
 export function FormBlock({ trade = false, journey = false }: { trade?: boolean; journey?: boolean }) {
   const [sent, setSent] = useState(false);
@@ -66,7 +66,7 @@ export function FormBlock({ trade = false, journey = false }: { trade?: boolean;
       </label>
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="button" type="submit" disabled={pending}>
-        {pending ? "Saving enquiry…" : "Send enquiry"} <Arrow />
+        {pending ? "Saving enquiry…" : "Send enquiry"}
       </button>
     </form>
   );
