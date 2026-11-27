@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
-import { IMG, destinations, journeys, slugify } from "@/data/site";
+import { IMG, destinations } from "@/data/site";
 import { Arrow, Button, Link } from "../ui";
 import { Journal } from "../journal";
 import { Newsletter } from "../newsletter";
 import { TravelIdeas } from "../travel-ideas";
 import { TravelIdeasOverview } from "../travel-ideas-overview";
+import { LocalStories } from "../local-stories";
 
 function HeroArt() {
   return (
@@ -56,19 +57,15 @@ export function Home() {
           <Button href="/about/">Read Our Story</Button>
         </div>
       </section>
-      <TravelIdeas />
       <TravelIdeasOverview />
+      <TravelIdeas />
       <section className="destination-section section-pad dark-section">
         <div className="destination-intro">
-          <span className="eyebrow light">Four distinct valleys</span>
-          <h2>
-            Explore
-            <br />
-            Bhutan
-          </h2>
+          <span className="eyebrow light">Destinations</span>
+          {/* <h2>Explore Bhutan</h2> */}
           <p>
-            From pine-clad Paro to Bumthang's sacred valleys, discover a kingdom of dramatic
-            landscapes, intricate architecture and living traditions.
+            We invite you to discover Bhutan with us, exploring its Himalayan landscapes, ancient monasteries, vibrant festivals and living traditions through thoughtfully curated journeys 
+            and authentic encounters that bring you closer to the heart of this remarkable kingdom.
           </p>
           <Link href="/explore-bhutan/">
             Explore all <Arrow />
@@ -84,7 +81,6 @@ export function Home() {
               <div className="image-wrap">
                 <img loading="lazy" decoding="async" src={image} alt={`${name}, Bhutan`} />
               </div>
-              <span>0{i + 1}</span>
               <h3>{name}</h3>
             </Link>
           ))}
@@ -98,52 +94,18 @@ export function Home() {
         <div>
           <span className="eyebrow light">Meet the kingdom</span>
           <h2>
-            Authentic Bhutan
+            Authentic Travel
             <br />
             Experiences
           </h2>
           <p>
-            Go beyond celebrated landmarks to discover the people, traditions and everyday
-            encounters that reveal Bhutan's true character.
+            Step beyond the familiar and discover the other side of Bhutan with Immerse. You will be amazed as you move from ancient traditions and sacred journeys to intimate cultural encounters. 
+            And in between, there are quiet moments that awaken curiosity, deepen connections, and bring you closer to the soul of this remarkable kingdom.
           </p>
-          <Button href="/experiences/">Explore experiences</Button>
+          <Button href="/experiences/">Explore More</Button>
         </div>
       </section>
-      <section className="journeys section-pad">
-        <header className="section-heading">
-          <span className="eyebrow">Travel slowly. Look closely.</span>
-          <h2>
-            Journeys Through
-            <br />
-            the Kingdom
-          </h2>
-          <p>
-            A selection of thoughtful journeys, offering different ways to discover Bhutan's
-            landscapes, culture and living traditions.
-          </p>
-        </header>
-        <div className="journey-list">
-          {journeys.map((j, i) => (
-            <article className={i % 2 ? "reverse" : ""} key={j.title}>
-              <div className="journey-image">
-                <img loading="lazy" decoding="async" src={j.image} alt="" />
-              </div>
-              <div className="journey-copy">
-                <span>0{i + 1}</span>
-                <p className="meta">{j.meta}</p>
-                <h3>{j.title}</h3>
-                <p>{j.text}</p>
-                <Link href={`/journeys/${slugify(j.title)}/`}>
-                  View journey <Arrow />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="center">
-          <Button href="/journeys/">Explore all journeys</Button>
-        </div>
-      </section>
+      <LocalStories />
       <section className="sustainability section-pad">
         <div className="loop-art" aria-hidden="true">
           <svg viewBox="0 0 600 500">

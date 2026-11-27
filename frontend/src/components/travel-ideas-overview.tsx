@@ -2,19 +2,16 @@ import { Arrow, Button, Link } from "./ui";
 
 const journeyStyles = [
   {
-    title: "Tailor-Made Journeys",
-    description: "Personal journeys designed around your interests, your preferred pace and the encounters that matter most to you.",
-    href: "/journey-enquiry/",
+    title: "Tailor-Made Holidays",
+    description: "Your Bhutan journey begins with you. Our travel designers bring together your interests, pace and curiosity to create journeys that feel entirely your own. From quiet Himalayan retreats and ancient monasteries to village stays, cultural encounters and journeys through Bhutan's remarkable landscapes, we open doors to experiences that bring you closer to the country and its people.",
   },
   {
-    title: "Exclusive Group Journeys",
-    description: "Thoughtfully curated private departures for friends, families and small groups who want to share the discovery.",
-    href: "/journeys/",
+    title: "Exclusive Group Trips",
+    description: "Travel has a way of bringing like-minded people together. Our exclusive group Trips bring together curious travellers to experience Bhutan through its festivals, traditions, landscapes and everyday life. Thoughtfully designed around meaningful encounters and shared discoveries, each journey balances comfort with exploration, leaving room for spontaneity, connection and the unexpected.",
   },
   {
     title: "Immersive Thinking",
-    description: "Go deeper—with local perspectives, time for conversation and the freedom to understand a place beyond its landmarks.",
-    href: "/experiences/",
+    description: "What does it mean to experience Bhutan truly? It could be understanding the philosophy of Gross National Happiness, spending time with local artisans, discovering the stories behind ancient monasteries, or simply observing life unfold in a Himalayan village. Through Immersive Thinking, we look beyond the usual itineraries to explore what interests you most. It is about the art of doing less, observing more, and finding meaning in the moments that make a journey memorable.",
   },
 ];
 
@@ -29,16 +26,15 @@ export function TravelIdeasOverview() {
         <span className="eyebrow">Ways to travel</span>
         <h2 id="travel-ideas-overview-heading">Travel Ideas</h2>
         <p>
-          Bhutan rewards curiosity. Our journeys are built around what moves you—culture, mountain
-          trails, family discoveries or the simple pleasure of travelling slowly.
+          Discover Bhutan beyond the familiar. With Immerse Bhutan, your journey to the Land of the Thunder Dragon connects with the people, their culture and their way of life. 
+          From tailor-made journeys and cultural explorations to sacred trails, Himalayan adventures, village encounters and wilderness escapes, every idea invites you to see Bhutan differently.
         </p>
         <p>
-          Each is an invitation, not a prescription. We listen, refine and create a journey that
-          feels entirely your own.
+          We believe that meaningful travel begins with a deeper understanding of the places we visit. Our commitment is clear: respecting local traditions, celebrating living cultures, supporting communities and embracing responsible ways of exploring this remarkable Himalayan kingdom.
         </p>
-        <Button href="/travel-ideas/">Explore more</Button>
+        <Button href="/travel-ideas/">Explore More</Button>
         <Link className="travel-ideas-question" href="/travel-journal/good-questions/">
-          Have a question about Bhutan? Explore our Good Questions <Arrow />
+          Have a good travel question? Explore our travel insights or ask us. <Arrow />
         </Link>
       </div>
       <div className="journey-style-list">
@@ -48,7 +44,6 @@ export function TravelIdeasOverview() {
             <div>
               <h3>{style.title}</h3>
               <p>{style.description}</p>
-              <Link href={style.href}>Discover <Arrow /></Link>
             </div>
           </article>
         ))}
