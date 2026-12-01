@@ -90,7 +90,7 @@ export const routeInfo: Record<string, { title: string; eyebrow: string; intro: 
       image: IMG.hero,
     },
     "/experiences/": {
-      title: "The Bhutan within Bhutan",
+      title: "Experiences",
       eyebrow: "Authentic experiences",
       intro:
         "Meet makers, walk ancient trails, share local tables and experience traditions as part of everyday life.",
@@ -132,7 +132,7 @@ export const routeInfo: Record<string, { title: string; eyebrow: string; intro: 
   };
 
 export const experienceNames = [
-  "A morning at the farmers’ market",
+  "The Art of Winning an Argument",
   "Stories in the weaving room",
   "Walk to the Tiger’s Nest",
   "A village kitchen table",

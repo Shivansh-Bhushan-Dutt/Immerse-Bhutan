@@ -1,5 +1,6 @@
-import { IMG, articles, destinations, experienceNames, journalHref, journeys, routeInfo, slugify } from "./site";
+import { IMG, articles, destinations, journalHref, journeys, routeInfo, slugify } from "./site";
 import { companyPages } from "./company-pages";
+import { experiences } from "./experiences";
 
 export type PageInfo = { title: string; eyebrow: string; intro: string; image: string };
 
@@ -19,9 +20,9 @@ export const detailRoutes: Record<string, PageInfo> = Object.fromEntries([
   ...journeys.map((item) => [`/journeys/${slugify(item.title)}/`, {
     title: item.title, image: item.image, intro: item.text, eyebrow: item.meta,
   }]),
-  ...experienceNames.map((title, i) => [`/experiences/${slugify(title)}/`, {
-    title, image: [IMG.people, IMG.village, IMG.festival, IMG.tiger][i % 4],
-    eyebrow: "Authentic experiences", intro: "Meet the people and everyday traditions that give Bhutan its character.",
+  ...experiences.map((experience) => [experience.href, {
+    title: experience.title, image: experience.image,
+    eyebrow: "Authentic experiences", intro: experience.lead,
   }]),
   ...articles.map((article) => [journalHref(article), {
     title: article.title, image: article.image, eyebrow: article.cat,

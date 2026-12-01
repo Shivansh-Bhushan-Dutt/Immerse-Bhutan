@@ -1,0 +1,42 @@
+[
+  {
+    "image": "/images/experiences/market.jpg",
+    "title": "File:Market (Éma of Bhutan).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Market_(%C3%89ma_of_Bhutan).jpg",
+    "author": "Nagarjun",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "image": "/images/experiences/weaving.jpg",
+    "title": "File:Weaving-Bhutan-01.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Weaving-Bhutan-01.JPG",
+    "author": "Cfynn",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "image": "/images/experiences/kitchen.jpg",
+    "title": "File:Ema Datsi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ema_Datsi.jpg",
+    "author": "Sunkissedguy",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "image": "/images/experiences/painting.jpg",
+    "title": "File:A thangka (religious painting), School of Traditional Arts, Thimphu.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_thangka_(religious_painting),_School_of_Traditional_Arts,_Thimphu.jpg",
+    "author": "Stephen Shephard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "image": "/images/experiences/dochula.jpg",
+    "title": "File:Some of 108 chortens, Dochula pass.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Some_of_108_chortens,_Dochula_pass.jpg",
+    "author": "Stephen Shephard",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
+]

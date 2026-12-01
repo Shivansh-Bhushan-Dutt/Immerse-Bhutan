@@ -4,6 +4,8 @@ import { DetailPage, ListingPage, PageHero, StandardPage, TravelIdeasPage } from
 import { Button } from "@/components/ui";
 import { detailRoutes, getPageInfo, journalCategories, paths } from "@/data/routes";
 import { companyPages } from "@/data/company-pages";
+import { ExperiencesPage, ExperienceDetailPage } from "@/components/pages/experiences";
+import { getExperience } from "@/data/experiences";
 
 type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
@@ -32,7 +34,8 @@ export default async function Page({ params }: Props) {
   }
   if (path === "/explore-bhutan/") return <ListingPage kind="destinations" />;
   if (path === "/journeys/") return <ListingPage kind="journeys" />;
-  if (path === "/experiences/") return <ListingPage kind="experiences" />;
+  if (path === "/experiences/") return <ExperiencesPage />;
+  if (getExperience(path)) return <ExperienceDetailPage path={path} />;
   if (path === "/travel-journal/" || (slug[0] === "travel-journal" && slug.length === 2 && journalCategories.includes(slug[1]))) {
     return <ListingPage kind="journal" category={slug[1]} />;
   }
