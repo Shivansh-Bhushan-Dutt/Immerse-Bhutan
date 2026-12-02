@@ -10,7 +10,7 @@ const photos = {
   Exp11: "/images/experiences/Exp1(1).jpg",
   Exp12: "/images/experiences/Exp1(2).jpg",
   Exp13: "/images/experiences/Exp1(3).jpg",
-  Exp14: "/images/experiences/Exp1(4).jpg",
+  Exp14: "/images/experiences/Exp1(4).JPG",
   Exp15: "/images/experiences/Exp1(5).jpg",
   Exp16: "/images/experiences/Exp1(6).jpg",
 };
