@@ -10,7 +10,7 @@ const photos = {
   Exp11: "/images/experiences/Exp1(1).jpg",
   Exp12: "/images/experiences/Exp1(2).jpg",
   Exp13: "/images/experiences/Exp1(3).jpg",
-  Exp14: "/images/experiences/Exp1(4).JPG",
+  Exp14: "/images/experiences/Exp1(4).jpg",
   Exp15: "/images/experiences/Exp1(5).jpg",
   Exp16: "/images/experiences/Exp1(6).jpg",
 };
@@ -72,7 +72,7 @@ const content: ExperienceContent[] = [
     bestFor: [{ title: "Culturally Curious Travellers", text: "Those who enjoy going beyond conventional sightseeing to understand the ideas, beliefs and traditions that shape a destination." }, { title: "Philosophy & Spirituality Enthusiasts", text: "Travellers interested in Buddhist thought, philosophical inquiry and the intellectual traditions of Himalayan monasteries." }, { title: "Special Interest Travellers", text: "An enriching experience for individuals, couples and small groups seeking meaningful encounters with Bhutan's living heritage." }],
     impact: "This experience offers an opportunity to appreciate Bhutan's living monastic traditions and the role of monasteries in preserving Buddhist philosophy and scholarship. By engaging with monks and understanding their intellectual practices, travellers gain a deeper appreciation of the knowledge systems, discipline and cultural traditions that continue to shape Bhutanese society.",
     quote: "Bhutanese monasteries",
-    gallery: [context.Exp11, context.Exp12, context.Exp13, context.Exp14, context.Exp15, context.Exp16],
+    gallery: [context.Exp15, context.Exp12, context.Exp13, context.Exp11, context.Exp14, context.Exp16],
   },
   {
     image: photos.weaving, imageAlt: context.weaving.alt,
