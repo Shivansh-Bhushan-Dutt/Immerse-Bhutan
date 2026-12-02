@@ -45,11 +45,11 @@ const context = {
   dochula: { src: photos.dochula, alt: "White chortens at Dochula Pass" },
   paro: { src: IMG.paro, alt: "Tiger’s Nest monastery against the cliffs of Paro" },
   Exp1: { src: photos.Exp1, alt: "Monks on Street" },
-  Exp11: { src: photos.Exp11, alt: "Monks in Temple Courtyard" },
+  Exp11: { src: photos.Exp11, alt: "Monks teaching" },
   Exp12: { src: photos.Exp12, alt: "Young Monks at Monastery Entrance" },
   Exp13: { src: photos.Exp13, alt: "Monks Walking Near Temple" },
-  Exp14: { src: photos.Exp14, alt: "Monks teaching" },
-  Exp15: { src: photos.Exp15, alt: "Monks dancing" },
+  Exp14: { src: photos.Exp14, alt: "Monks dancing" },
+  Exp15: { src: photos.Exp15, alt: "Monks in Temple Courtyard" },
   Exp16: { src: photos.Exp16, alt: "Monks in a Gallery" },
 };
 
