@@ -133,7 +133,7 @@ export const routeInfo: Record<string, { title: string; eyebrow: string; intro: 
 
 export const experienceNames = [
   "The Art of Winning an Argument",
-  "Stories in the weaving room",
+  "Around a Bhutanese Hearth",
   "Walk to the Tiger’s Nest",
   "A village kitchen table",
   "Inside a valley festival",
