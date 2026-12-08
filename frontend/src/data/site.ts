@@ -134,16 +134,9 @@ export const routeInfo: Record<string, { title: string; eyebrow: string; intro: 
 export const experienceNames = [
   "The Art of Winning an Argument",
   "Around a Bhutanese Hearth",
-  "Walk to the Tiger’s Nest",
-  "A village kitchen table",
-  "Inside a valley festival",
-  "Forest bathing in Bumthang",
-  "Archery with local friends",
-  "Prayer flags and mountain paths",
-  "The art of Bhutanese painting",
-  "Farmhouse life in Punakha",
-  "An evening of folk stories",
-  "Across the Dochula Pass",
+  "Prayers Carried by the Wind",
+  "The Art of Sacred Making",
+  "Threads of Bhutanese Heritage",
 ];
 
 

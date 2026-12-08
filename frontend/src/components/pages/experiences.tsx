@@ -89,7 +89,7 @@ export function ExperienceDetailPage({ path }: { path: string }) {
         </div>
         <section className="experience-container experience-pictures" aria-labelledby="experience-pictures-heading">
           <h3 id="experience-pictures-heading">{experience.title} in Pictures</h3>
-          <p>A glimpse into Bhutan's monastic tradition of philosophical debate, where monks engage in spirited exchanges of questions and arguments, keeping centuries-old traditions of Buddhist scholarship alive.</p>
+          <p>A visual glimpse into the moments, traditions and cultural encounters that make each experience a meaningful part of your journey through Bhutan.</p>
           <ExperienceGallery images={experience.gallery} />
           <ExperienceBreadcrumb title={experience.title} />
         </section>
