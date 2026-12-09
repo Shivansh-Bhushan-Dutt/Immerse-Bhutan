@@ -37,9 +37,8 @@ export function Home() {
           decoding="async"
         />
         <p>
-          If you are an explorer and drawn to the magic of the Himalayas,<br /> If travel is a fresh choice where rare encounters find you,<br />If you are drawn to the art of doing less and observing more,<br /> If your heart longs for moments of stillness making time yours,<br /> Then come, discover an exuberant expression of Bhutan, for the world, Bhutan, make it yours! 
-          <br /><br />
-          <em>Then come, discover Bhutan with us.</em>
+          If you are an explorer and drawn to the magic of the Himalayas,<br /> If travel is a fresh choice where rare encounters find you,
+          <br />If you are drawn to the art of doing less and observing more,<br /> If your heart longs for moments of stillness making time yours,<br /> Then come, discover an exuberant expression of Bhutan, for the world, Bhutan, make it yours! 
         </p>
       </section>
       <section
@@ -48,7 +47,6 @@ export function Home() {
       >
         <div className="shade" />
         <div className="story-copy">
-          <span className="eyebrow light">Bhutan with Immerse </span>
           <h2>Our Story</h2>
           <p>
             Of all the Himalayan countries, Bhutan holds a rare allure for travellers drawn to the romance of the past and the charm of a world that moves at its own pace. 

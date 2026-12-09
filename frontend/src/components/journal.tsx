@@ -8,8 +8,7 @@ export function Journal() {
         <span className="eyebrow">Field notes & local voices</span>
         <h2>Stories from Bhutan</h2>
         <p>
-          Explore Bhutan through the voices, traditions and everyday experiences that make the
-          kingdom extraordinary.
+          Explore Bhutan through the voices, traditions and everyday experiences that make the kingdom extraordinary.
         </p>
       </header>
       <div className="article-grid">

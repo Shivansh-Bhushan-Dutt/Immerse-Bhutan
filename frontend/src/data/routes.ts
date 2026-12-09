@@ -1,6 +1,8 @@
-import { IMG, articles, destinations, journalHref, journeys, routeInfo, slugify } from "./site";
+import { IMG, articles, journalHref, routeInfo, slugify } from "./site";
 import { companyPages } from "./company-pages";
 import { experiences } from "./experiences";
+import { regions, regionHref } from "./regions";
+import { journeyItineraries } from "./journey-itineraries";
 
 export type PageInfo = { title: string; eyebrow: string; intro: string; image: string };
 
@@ -13,11 +15,11 @@ export const travelIdeas = [
 ];
 
 export const detailRoutes: Record<string, PageInfo> = Object.fromEntries([
-  ...destinations.map(([title, image]) => [`/explore-bhutan/${slugify(title)}/`, {
-    title, image, eyebrow: "Explore Bhutan",
-    intro: `Discover ${title} through its landscapes, living traditions and locally informed experiences.`,
+  ...regions.map((region) => [regionHref(region), {
+    title: region.name, image: region.image, eyebrow: "Explore Bhutan",
+    intro: region.summary,
   }]),
-  ...journeys.map((item) => [`/journeys/${slugify(item.title)}/`, {
+  ...journeyItineraries.map((item) => [item.href, {
     title: item.title, image: item.image, intro: item.text, eyebrow: item.meta,
   }]),
   ...experiences.map((experience) => [experience.href, {

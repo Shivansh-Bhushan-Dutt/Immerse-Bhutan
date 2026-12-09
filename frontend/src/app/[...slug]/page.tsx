@@ -6,6 +6,10 @@ import { detailRoutes, getPageInfo, journalCategories, paths } from "@/data/rout
 import { companyPages } from "@/data/company-pages";
 import { ExperiencesPage, ExperienceDetailPage } from "@/components/pages/experiences";
 import { getExperience } from "@/data/experiences";
+import { DestinationsPage, RegionPage } from "@/components/pages/destinations";
+import { getRegion } from "@/data/regions";
+import { JourneyPage } from "@/components/pages/journey";
+import { getJourneyItinerary } from "@/data/journey-itineraries";
 
 type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
@@ -32,8 +36,10 @@ export default async function Page({ params }: Props) {
     const info = companyPages[path as keyof typeof companyPages];
     return <main><PageHero info={info} /><section className="company-page section-pad"><h2>{info.heading}</h2><p>{info.text}</p><Button href="/contact/">{info.cta}</Button></section></main>;
   }
-  if (path === "/explore-bhutan/") return <ListingPage kind="destinations" />;
+  if (path === "/explore-bhutan/") return <DestinationsPage />;
+  if (getRegion(path)) return <RegionPage path={path} />;
   if (path === "/journeys/") return <ListingPage kind="journeys" />;
+  if (getJourneyItinerary(path)) return <JourneyPage path={path} />;
   if (path === "/experiences/") return <ExperiencesPage />;
   if (getExperience(path)) return <ExperienceDetailPage path={path} />;
   if (path === "/travel-journal/" || (slug[0] === "travel-journal" && slug.length === 2 && journalCategories.includes(slug[1]))) {

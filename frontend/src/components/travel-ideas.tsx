@@ -19,13 +19,12 @@ export function TravelIdeas() {
       <div className="ideas-shell">
         <div className="ideas-heading-row">
           <div>
-            <span className="eyebrow">Find your inspiration</span>
-            <h2 id="travel-ideas-heading">Travel in your own way</h2>
+            <h2 id="travel-ideas-heading">Find your inspiration</h2>
           </div>
-          <p>
+          {/* <p>
             There is no single way to experience Bhutan. Follow an old mountain trail, share stories
             over tea, or simply give yourself room to be still.
-          </p>
+          </p> */}
         </div>
         <div className="ideas-editorial">
           <div id="travel-idea-photo" className="idea-photo">

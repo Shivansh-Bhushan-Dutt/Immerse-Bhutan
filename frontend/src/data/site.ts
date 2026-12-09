@@ -39,9 +39,9 @@ export const journeys = [
     image: IMG.tiger,
   },
   {
-    title: "Valleys & Living Traditions",
-    meta: "12 days · West to central Bhutan",
-    text: "Follow quiet roads eastward through forest passes and deeply rooted communities.",
+    title: "Bhutan: In the Land of the Thunder Dragon",
+    meta: "8 days · central Bhutan",
+    text: "Follow quiet roads through forest passes and deeply rooted communities.",
     image: IMG.village,
   },
   {
@@ -83,7 +83,7 @@ export const routeInfo: Record<string, { title: string; eyebrow: string; intro: 
       image: IMG.people,
     },
     "/explore-bhutan/": {
-      title: "A kingdom of many valleys",
+      title: "Explore Bhutan",
       eyebrow: "Explore Bhutan",
       intro:
         "Each valley has its own rhythm, stories and relationship with the land. Begin your journey through four distinct places.",

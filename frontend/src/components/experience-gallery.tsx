@@ -2,14 +2,14 @@
 
 import { useRef, useState } from "react";
 
-export function ExperienceGallery({ images }: { images: { src: string; alt: string }[] }) {
+export function ExperienceGallery({ images, label = "Experience photographs", variant = "grid" }: { images: { src: string; alt: string }[]; label?: string; variant?: "grid" | "masonry" }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(0);
   const change = (offset: number) => setActive((current) => (current + offset + images.length) % images.length);
 
   return (
     <>
-      <div className="experience-gallery-grid">
+      <div className={`experience-gallery-grid${variant === "masonry" ? " experience-gallery-masonry" : ""}`}>
         {images.map((image, index) => (
           <button type="button" key={image.src} aria-label={`Enlarge: ${image.alt}`} onClick={() => {
             setActive(index);
@@ -19,7 +19,7 @@ export function ExperienceGallery({ images }: { images: { src: string; alt: stri
           </button>
         ))}
       </div>
-      <dialog className="experience-lightbox" ref={dialog} aria-label="Experience photographs" onClick={(event) => {
+      <dialog className="experience-lightbox" ref={dialog} aria-label={label} onClick={(event) => {
         if (event.target === event.currentTarget) dialog.current?.close();
       }} onKeyDown={(event) => {
         if (event.key === "ArrowLeft") { event.preventDefault(); change(-1); }
