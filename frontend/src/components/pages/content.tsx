@@ -5,6 +5,7 @@ import { Button, Link } from "../ui";
 import { Journal } from "../journal";
 import { Newsletter } from "../newsletter";
 import { FormBlock } from "../forms/enquiry-form";
+import { EditorialCards } from "../editorial-cards";
 
 export function PageHero({
   info,
@@ -33,6 +34,29 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
           : `/${kind}/`
     ];
   const info = category ? { ...baseInfo, title: articles.find((article) => slugify(article.cat) === category)?.cat || baseInfo.title } : baseInfo;
+  if (kind === "journeys") return (
+    <main className="journeys-index">
+      <section className="destination-hero journeys-index-hero" aria-labelledby="journeys-title">
+        <img src={info.image} alt="Tiger’s Nest monastery on the forested cliffs above Paro" fetchPriority="high" />
+        <h1 id="journeys-title">Journeys</h1>
+      </section>
+      <section className="local-stories" aria-labelledby="journeys-heading">
+        <div className="local-stories-inner">
+          <header className="local-stories-heading">
+            <h2 id="journeys-heading">Bhutan Journeys</h2>
+            <p>A selection of thoughtful journeys to Bhutan, offering different ways to discover the country's landscapes, culture and living traditions.</p>
+          </header>
+          <EditorialCards items={journeys.map((journey) => ({
+            title: journey.title,
+            image: journey.image,
+            description: journey.text,
+            href: `/journeys/${slugify(journey.title)}/`,
+          }))} />
+        </div>
+      </section>
+      <Newsletter />
+    </main>
+  );
   const items: { title: string; image: string; text: string; href: string; meta?: string; cat?: string }[] =
     kind === "destinations"
       ? destinations.map(([title, image]) => ({
@@ -41,16 +65,14 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
           href: `/explore-bhutan/${slugify(title)}/`,
           text: "Living culture, layered history and landscapes that invite a slower pace.",
         }))
-      : kind === "journeys"
-        ? journeys.map((item) => ({ ...item, href: `/journeys/${slugify(item.title)}/` }))
-        : kind === "journal"
-          ? articles.filter((a) => !category || slugify(a.cat) === category).map((a) => ({ ...a, text: a.cat, href: journalHref(a) }))
-          : experienceNames.map((title, i) => ({
-              title,
-              href: `/experiences/${slugify(title)}/`,
-              image: [IMG.people, IMG.village, IMG.festival, IMG.tiger][i % 4],
-              text: ["Local Life", "Culture", "Festivals", "Nature"][i % 4],
-            }));
+      : kind === "journal"
+        ? articles.filter((a) => !category || slugify(a.cat) === category).map((a) => ({ ...a, text: a.cat, href: journalHref(a) }))
+        : experienceNames.map((title, i) => ({
+            title,
+            href: `/experiences/${slugify(title)}/`,
+            image: [IMG.people, IMG.village, IMG.festival, IMG.tiger][i % 4],
+            text: ["Local Life", "Culture", "Festivals", "Nature"][i % 4],
+          }));
   return (
     <main>
       <PageHero info={info} />
@@ -65,11 +87,9 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
           <h2>
             {kind === "experiences"
               ? "Encounters, not attractions"
-              : kind === "journeys"
-                ? "Choose a way in"
-                : kind === "journal"
-                  ? "Latest from the journal"
-                  : "Four valleys, many worlds"}
+              : kind === "journal"
+                ? "Latest from the journal"
+                : "Four valleys, many worlds"}
           </h2>
         </header>
         <div className={`listing-grid ${kind}`}>
@@ -86,7 +106,6 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
                 {(i + 1).toString().padStart(2, "0")} · {item.meta || item.cat || item.text}
               </span>
               <h3>{item.title}</h3>
-              {item.text && kind === "journeys" && <p>{item.text}</p>}
               <b>
                 Discover
               </b>

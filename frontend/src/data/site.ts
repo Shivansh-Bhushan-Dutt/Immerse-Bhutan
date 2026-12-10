@@ -58,18 +58,21 @@ export const articles = [
     title: "The road east: notes from Bhutan’s quiet valleys",
     date: "18 March 2025",
     image: IMG.village,
+    excerpt: "Follow the road into Bhutan’s quieter valleys, where mountain villages and everyday encounters invite you to slow down…",
   },
   {
     cat: "Good Questions",
     title: "When is the best time to visit Bhutan?",
     date: "06 February 2025",
     image: IMG.valley,
+    excerpt: "Spring blossoms, clear autumn skies or quieter winter days—discover the season that suits the Bhutan you want to experience…",
   },
   {
     cat: "HyperLocal",
     title: "Patterns of place: meeting Bhutan’s weavers",
     date: "24 January 2025",
     image: IMG.people,
+    excerpt: "Look closer at the colours, patterns and patient craftsmanship that carry Bhutan’s weaving traditions from one generation to the next…",
   },
 ];
 
