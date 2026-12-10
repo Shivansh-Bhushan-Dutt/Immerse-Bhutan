@@ -43,10 +43,7 @@ export function JourneyPage({ path }: { path: string }) {
           <div><JourneyFactIcon kind="themes" /><dt>Signature Themes</dt><dd>{journey.themes}</dd></div>
         </dl>
         <p className="journey-audience"><strong>Perfect For:</strong> {journey.perfectFor}</p>
-        <p className="journey-destinations"><strong>Destinations:</strong> {journey.destinations.map((name, index) => {
-          const region = regions.find((item) => item.name === name);
-          return <span key={name}>{index > 0 && ", "}{region ? <Link href={regionHref(region)}>{name}</Link> : name}</span>;
-        })}</p>
+        <p className="journey-destinations"><strong>Destinations:</strong> {journey.destinations}</p>
       </section>
       <section id="description" className="journey-description journey-shell" aria-labelledby="journey-highlights-heading">
         <div className="journey-highlights"><h2 id="journey-highlights-heading">Program Highlights</h2><p>The encounters and places that give this journey its character:</p><ul>{journey.highlights.map((highlight) => <li key={highlight.title}><strong>{highlight.title}:</strong> {highlight.text}</li>)}</ul></div>
@@ -68,7 +65,6 @@ export function JourneyPage({ path }: { path: string }) {
             {index === 0 && <CustomiseJourney href={enquiryHref} />}
           </div>
         ))}
-        <p className="journey-planning-note">This is a suggested private journey. The sequence and experiences are refined around your interests, confirmed travel arrangements, local access and conditions.</p>
         <CustomiseJourney href={enquiryHref} compact />
       </section>
       <section className="journey-related journey-wide-shell" aria-labelledby="journey-related-heading"><h2 id="journey-related-heading">Other Journeys You Might Also Like</h2><div className="journey-related-grid">{related.map((item) => <Link href={item.href} key={item.href} className="journey-related-card"><img src={item.image} alt={item.imageAlt} width={600} height={400} loading="lazy" decoding="async" /><h3>{item.title}</h3><p>{item.meta}</p></Link>)}</div></section>

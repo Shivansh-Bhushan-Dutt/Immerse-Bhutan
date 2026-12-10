@@ -5,7 +5,6 @@ export function Journal() {
   return (
     <section className="journal section-pad">
       <header className="section-heading">
-        <span className="eyebrow">Field notes & local voices</span>
         <h2>Stories from Bhutan</h2>
         <p>
           Explore Bhutan through the voices, traditions and everyday experiences that make the kingdom extraordinary.

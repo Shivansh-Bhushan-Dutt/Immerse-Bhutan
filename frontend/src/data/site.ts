@@ -33,8 +33,8 @@ export const destinations = [
 ];
 export const journeys = [
   {
-    title: "The Essence of Bhutan",
-    meta: "9 days · Paro, Thimphu & Punakha",
+    title: "Whispers of the Himalayas: A Luxury Passage Through Bhutan",
+    meta: "10 days · Paro, Thimphu & Punakha",
     text: "An unhurried introduction to ancient valleys, generous tables and living tradition.",
     image: IMG.tiger,
   },
@@ -45,8 +45,8 @@ export const journeys = [
     image: IMG.village,
   },
   {
-    title: "Bhutan at Your Own Pace",
-    meta: "10 days · A private, slow journey",
+    title: "Bhutan: Of Sacred Paths & Timeless Traditions",
+    meta: "6 days · Slow, Deeper & Authentic",
     text: "Longer stays, gentle walks and meaningful encounters, shaped around your rhythm.",
     image: IMG.valley,
   },
