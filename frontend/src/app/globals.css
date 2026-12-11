@@ -558,6 +558,8 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
   grid-template-columns: .8fr 1.2fr;
   gap: clamp(48px, 8vw, 150px);
   background: var(--paper);
+  padding-top: 80px;
+  padding-bottom: 50px;
 }
 .travel-ideas-intro {
   min-width: 0;
@@ -567,10 +569,9 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
   display: block;
   width: 140px;
   height: auto;
+  object-fit: contain;
   margin-bottom: 35px;
-  fill: none;
-  stroke: var(--red);
-  stroke-width: 1.5;
+  margin-left: -40px;
 }
 .travel-ideas-intro h2 {
   font-size: var(--font-size-title);
@@ -600,6 +601,10 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
   grid-template-columns: 54px minmax(0, 1fr);
   padding: 38px 0;
   border-top: 1px solid #352c2a50;
+}
+.journey-style-list article:first-child {
+  border-top: none;
+  padding-top: 0;
 }
 .journey-style-list article > span {
   font-size: 14px;
@@ -852,32 +857,40 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
 .center {
   text-align: center;
 }
+
 .sustainability {
-  background: #a9573f;
+  position: relative;
+  background-image: url("/Sustainbg.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 650px;
+}
+/* Sustainability text on the left */
+.sustain-copy {
+  width: 100%;
+  max-width: 750px;
+  text-align: left;
+}
+.sustain-copy h2 {
+  color: #fff;
+}
+.sustain-copy h2 em {
+  color: #f3d189;
+}
+/* Two-column description */
+.two-copy {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7vw;
-  align-items: center;
-  background-image: radial-gradient(#5f2b2518 1.2px, transparent 1.2px);
-  background-size: 8px 8px;
+  gap: 35px;
+  margin: 35px 0;
 }
-.loop-art {
-  position: relative;
-}
-.loop-art svg {
-  width: 100%;
-  fill: none;
-  stroke: #e8bd6f;
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-.loop-art span {
-  position: absolute;
-  left: 35%;
-  top: 46%;
-  font-size: 14px;
-  letter-spacing: 0.25em;
+.sustain-copy .button {
+  margin-top: 25px;
 }
 .sustain-copy h2 {
   color: #fff;
@@ -922,16 +935,17 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
   margin-bottom: 18px;
 }
 .newsletter {
-  background: var(--red);
+  background-color: var(--red);
+  background-image: url("/Newsbg.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #fff;
-  padding: 75px max(6vw, calc((100vw - 1340px)/2));
+  padding: 52px max(6vw, calc((100vw - 1340px)/2));
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8vw;
   align-items: center;
-  background-image:
-    linear-gradient(120deg, #ffffff08 25%, transparent 25%),
-    linear-gradient(300deg, #3b171511 30%, transparent 30%);
 }
 .newsletter > div > span {
   font-size: 14px;
@@ -1399,6 +1413,7 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
   .travel-ideas-overview { grid-template-columns: 1fr; gap: 32px; }
   .travel-ideas-intro { max-width: none; }
   .travel-ideas-intro h2 { font-size: var(--font-size-title); }
+  .travel-ideas-mark { margin-left: 0; }
   .journey-style-list { padding-top: 0; }
   .journey-style-list article { grid-template-columns: 36px minmax(0, 1fr); }
   .ideas-heading-row { grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; }
@@ -1444,8 +1459,25 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
   .form-section {
     grid-template-columns: 1fr;
   }
+  .sustainability {
+    min-height: 600px;
+    padding: 80px 24px;
+    background-position: center;
+    background-image:
+      linear-gradient(
+        rgba(28, 24, 20, 0.65),
+        rgba(28, 24, 20, 0.65)
+      ),
+      url("/Sustainbg.jpeg");
+  }
+  .sustain-copy {
+    max-width: 100%;
+  }
+  .two-copy {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
   .section-heading h2,
-  .sustain-copy h2,
   .editorial-page h2,
   .form-section h2 {
     font-size: var(--font-size-title);
@@ -1511,12 +1543,13 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
   }
   .newsletter {
     grid-template-columns: 1fr;
-    padding: 65px 22px;
+    padding: 60px 24px;
+    gap: 30px;
+    background-position: center;
   }
   .newsletter h2 {
     font-size: var(--font-size-title);
   }
-
   .page-hero {
     height: 75svh;
     padding: 0 22px 50px;

@@ -19,10 +19,7 @@ export function TravelIdeasOverview() {
   return (
     <section id="travel-ideas" className="travel-ideas-overview section-pad" aria-labelledby="travel-ideas-overview-heading">
       <div className="travel-ideas-intro">
-        <svg className="travel-ideas-mark" viewBox="0 0 180 120" aria-hidden="true">
-          <path d="M20 96c30-35 36-73 59-62 18 9 5 34 22 43 13 7 24-21 37-10 9 7 7 19 22 25M54 88V49m-10 15h20M105 65c15-25 28-28 41-19" />
-          <circle cx="81" cy="19" r="10" />
-        </svg>
+        <img src="/Emblem.png" alt="Bhutanese Dragon Mandala Emblem" className="travel-ideas-mark" />
         <span className="eyebrow">Ways to travel</span>
         <h2 id="travel-ideas-overview-heading">Travel Ideas</h2>
         <p>

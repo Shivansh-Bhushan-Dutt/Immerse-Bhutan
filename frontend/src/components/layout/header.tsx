@@ -36,7 +36,7 @@ export function Header() {
             </div>
           </div>
           <div className="nav-drop">
-            <Link href="/travel-ideas/">Travel Ideas</Link>
+            {/* <Link href="/travel-ideas/">Travel Ideas</Link> */}
             <div className="dropdown">
               {["Cultural", "Adventure", "Wellness", "Family", "Slow Travel"].map((x) => (
                 <Link key={x} href={`/travel-ideas/${x.toLowerCase().replace(" ", "-")}/`}>
@@ -82,7 +82,7 @@ export function Header() {
           {[
             ["About", "/about/"],
             ["Explore Bhutan", "/explore-bhutan/"],
-            ["Travel Ideas", "/travel-ideas/"],
+            // ["Travel Ideas", "/travel-ideas/"],
             ["Experiences", "/experiences/"],
             ["Journeys", "/journeys/"],
             ["Travel Journal", "/travel-journal/"],

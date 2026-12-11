@@ -56,7 +56,7 @@ export function Home() {
         </div>
       </section>
       <TravelIdeasOverview />
-      <TravelIdeas />
+      {/* <TravelIdeas /> */}
       <section className="destination-section section-pad dark-section">
         <div className="destination-intro">
           {/* <span className="eyebrow light">Destinations</span> */}
@@ -101,37 +101,30 @@ export function Home() {
           <Button href="/experiences/">Explore More</Button>
         </div>
       </section>
-      <LocalStories />
-      <section className="sustainability section-pad">
-        <div className="loop-art" aria-hidden="true">
-          <svg viewBox="0 0 600 500">
-            <path d="M79 361C-18 221 113 68 263 160c106 65 48 216 169 195 91-15 119-141 36-196-98-65-254 31-233 181 19 140 190 153 279 50" />
-            <path d="M118 398c61 32 102 37 155 10" />
-          </svg>
-          <span>LAND • PEOPLE • CULTURE</span>
-        </div>
-        <div className="sustain-copy">
-          <span className="eyebrow light">Our shared responsibility</span>
-          <h2>
-            Travel
-            <br />
-            <em>Thoughtfully</em>
-          </h2>
-          <div className="two-copy">
-            <p>
-              To travel through Bhutan is to enter a delicate relationship between landscape,
-              culture and community. We approach that privilege with humility.
-            </p>
-            <p>
-              Our philosophy favours local partnerships, cultural respect, environmental care and
-              visitor practices that leave room for places to remain themselves.
-            </p>
+      <LocalStories />   
+        <section className="sustainability section-pad">
+          <div className="sustain-copy">
+            <span className="eyebrow light">
+              Our shared responsibility
+            </span>
+            <h2>
+              Travel
+              <br />
+              <em>Thoughtfully</em>
+            </h2>
+            <div className="two-copy">
+              <p>
+                To travel through Bhutan is to enter a delicate relationship between landscape, culture and community. We approach that privilege with humility.
+              </p>
+              <p>
+                Our philosophy favours local partnerships, cultural respect, environmental care and visitor practices that leave room for places to remain themselves.
+              </p>
+            </div>
+            <Button href="/sustainability/" light>
+              Our sustainability philosophy
+            </Button>
           </div>
-          <Button href="/sustainability/" light>
-            Our sustainability philosophy
-          </Button>
-        </div>
-      </section>
+        </section>
       <Journal />
       <Newsletter />
     </main>
