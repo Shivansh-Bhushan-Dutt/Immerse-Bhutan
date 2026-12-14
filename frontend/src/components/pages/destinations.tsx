@@ -5,6 +5,7 @@ import { BhutanMap } from "../bhutan-map";
 import { ExperienceGallery } from "../experience-gallery";
 import { Newsletter } from "../newsletter";
 import { Button, Link } from "../ui";
+import { PageBanner } from "../page-banner";
 
 function DestinationBreadcrumb({ name }: { name?: string }) {
   return (
@@ -51,10 +52,7 @@ function PlanYourJourney() {
 export function DestinationsPage() {
   return (
     <main className="destination-page">
-      <header className="destination-hero">
-        <img src="/images/regions/punakha-dzong.webp" alt="Punakha Dzong and its riverside setting in Bhutan" width={1920} height={1080} fetchPriority="high" />
-        <h1>Explore Bhutan</h1>
-      </header>
+      <PageBanner title="Explore Bhutan" image="/images/regions/punakha-dzong.webp" imageAlt="Punakha Dzong and its riverside setting in Bhutan" breadcrumbs={[{ label: "Explore Bhutan" }]} fullHeight />
       <section className="destination-introduction destination-index-introduction" aria-labelledby="destination-introduction-heading">
         <h2 id="destination-introduction-heading">A kingdom of valleys, each with a story of its own</h2>
         <p>Bhutan is a landscape of connections: mountain paths and sacred places, working fields and creative hands, stories carried between one valley and the next. From Paro’s cliffside monastery to the daily life of Thimphu, the rivers of Punakha and the sacred valleys of Bumthang, every place offers a different way into the kingdom.</p>
@@ -71,7 +69,6 @@ export function DestinationsPage() {
         </div>
       </section>
       <PlanYourJourney />
-      <DestinationBreadcrumb />
       <Newsletter />
     </main>
   );

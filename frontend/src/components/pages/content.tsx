@@ -6,6 +6,7 @@ import { Journal } from "../journal";
 import { Newsletter } from "../newsletter";
 import { FormBlock } from "../forms/enquiry-form";
 import { EditorialCards } from "../editorial-cards";
+import { PageBanner } from "../page-banner";
 
 export function PageHero({
   info,
@@ -36,10 +37,7 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
   const info = category ? { ...baseInfo, title: articles.find((article) => slugify(article.cat) === category)?.cat || baseInfo.title } : baseInfo;
   if (kind === "journeys") return (
     <main className="journeys-index">
-      <section className="destination-hero journeys-index-hero" aria-labelledby="journeys-title">
-        <img src={info.image} alt="Tiger’s Nest monastery on the forested cliffs above Paro" fetchPriority="high" />
-        <h1 id="journeys-title">Journeys</h1>
-      </section>
+      <PageBanner title="Journeys" image={info.image} imageAlt="Tiger’s Nest monastery on the forested cliffs above Paro" breadcrumbs={[{ label: "Journeys" }]} fullHeight />
       <section className="local-stories" aria-labelledby="journeys-heading">
         <div className="local-stories-inner">
           <header className="local-stories-heading">
@@ -57,6 +55,27 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
       <Newsletter />
     </main>
   );
+  if (kind === "journal") return (
+    <main className="journal-index">
+      <PageBanner title={info.title} image={info.image} imageAlt="A Bhutanese village beneath the Himalayan mountains" breadcrumbs={category ? [{ label: "Travel Journal", href: "/travel-journal/" }, { label: info.title }] : [{ label: "Travel Journal" }]} />
+      <section className="local-stories" aria-labelledby="journal-listing-heading">
+        <div className="local-stories-inner">
+          <header className="local-stories-heading">
+            <h2 id="journal-listing-heading">{category ? info.title : "Latest from the journal"}</h2>
+          </header>
+          <EditorialCards items={articles
+            .filter((article) => !category || slugify(article.cat) === category)
+            .map((article) => ({
+              title: article.title,
+              image: article.image,
+              description: article.excerpt,
+              href: journalHref(article),
+            }))} />
+        </div>
+      </section>
+      <Newsletter />
+    </main>
+  );
   const items: { title: string; image: string; text: string; href: string; meta?: string; cat?: string }[] =
     kind === "destinations"
       ? destinations.map(([title, image]) => ({
@@ -65,14 +84,12 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
           href: `/explore-bhutan/${slugify(title)}/`,
           text: "Living culture, layered history and landscapes that invite a slower pace.",
         }))
-      : kind === "journal"
-        ? articles.filter((a) => !category || slugify(a.cat) === category).map((a) => ({ ...a, text: a.cat, href: journalHref(a) }))
-        : experienceNames.map((title, i) => ({
-            title,
-            href: `/experiences/${slugify(title)}/`,
-            image: [IMG.people, IMG.village, IMG.festival, IMG.tiger][i % 4],
-            text: ["Local Life", "Culture", "Festivals", "Nature"][i % 4],
-          }));
+      : experienceNames.map((title, i) => ({
+          title,
+          href: `/experiences/${slugify(title)}/`,
+          image: [IMG.people, IMG.village, IMG.festival, IMG.tiger][i % 4],
+          text: ["Local Life", "Culture", "Festivals", "Nature"][i % 4],
+        }));
   return (
     <main>
       <PageHero info={info} />
@@ -87,9 +104,7 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
           <h2>
             {kind === "experiences"
               ? "Encounters, not attractions"
-              : kind === "journal"
-                ? "Latest from the journal"
-                : "Four valleys, many worlds"}
+              : "Four valleys, many worlds"}
           </h2>
         </header>
         <div className={`listing-grid ${kind}`}>
@@ -119,18 +134,16 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
 }
 
 export function TravelIdeasPage() {
+  const info = getPageInfo("/travel-ideas/");
   return (
     <main>
-      <PageHero info={getPageInfo("/travel-ideas/")} />
-      <section className="listing section-pad">
-        <header className="section-heading"><span className="eyebrow">Ways to travel</span><h2>Follow your curiosity</h2></header>
-        <div className="listing-grid">
-          {travelIdeas.map(([title, intro, image]) => (
-            <Link className="listing-item" key={title} href={`/travel-ideas/${slugify(title)}/`}>
-              <div><img loading="lazy" decoding="async" src={image} alt={`${title} travel in Bhutan`} /></div>
-              <h3>{title}</h3><p>{intro}</p><b>Discover</b>
-            </Link>
-          ))}
+      <PageBanner title={info.title} image={info.image} imageAlt="Masked dancers at a Bhutanese valley festival" breadcrumbs={[{ label: "Travel Ideas" }]} />
+      <section className="local-stories travel-ideas-cards" aria-labelledby="travel-ideas-heading">
+        <div className="local-stories-inner">
+          <header className="local-stories-heading"><h2 id="travel-ideas-heading">Follow your curiosity</h2></header>
+          <EditorialCards actionLabel="Enquiry" actionHref="/contact/" items={travelIdeas.map(([title, description, image]) => ({
+            title, description, image, href: `/travel-ideas/${slugify(title)}/`,
+          }))} />
         </div>
       </section>
       <Newsletter />
@@ -142,14 +155,21 @@ export function StandardPage({ path }: { path: string }) {
   const isContact =
     path === "/contact/" || path === "/journey-enquiry/" || path === "/trade-partners/";
   const info = routeInfo[path] || { ...routeInfo["/contact/"], title: "Plan your Bhutan journey", eyebrow: "Journey enquiry" };
+  const usePageBanner = ["/about/", "/contact/", "/trade-partners/"].includes(path);
   return (
     <main>
-      <PageHero info={info} />
-      <div className="breadcrumb">
-        <Link href="/">Home</Link>
-        <span>—</span>
-        <span>{info.eyebrow}</span>
-      </div>
+      {usePageBanner ? (
+        <PageBanner title={info.title} image={info.image} imageAlt={path === "/about/" ? "Friends gathering at a Bhutanese archery ground" : path === "/contact/" ? "A riverside village and prayer-flag bridge in Bhutan" : "Tiger’s Nest monastery above the Paro valley"} breadcrumbs={[{ label: info.eyebrow }]} />
+      ) : (
+        <>
+          <PageHero info={info} />
+          <div className="breadcrumb">
+            <Link href="/">Home</Link>
+            <span>—</span>
+            <span>{info.eyebrow}</span>
+          </div>
+        </>
+      )}
       <section className="editorial-page section-pad">
         <div>
           <span className="eyebrow">Our point of view</span>

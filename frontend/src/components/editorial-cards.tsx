@@ -7,7 +7,11 @@ type EditorialCard = {
   href: string;
 };
 
-export function EditorialCards({ items }: { items: EditorialCard[] }) {
+export function EditorialCards({ items, actionLabel = "Read More", actionHref }: {
+  items: EditorialCard[];
+  actionLabel?: string;
+  actionHref?: string;
+}) {
   return (
     <div className="local-stories-grid">
       {items.map((item) => (
@@ -18,8 +22,8 @@ export function EditorialCards({ items }: { items: EditorialCard[] }) {
           <div className="local-story-copy">
             <h3><Link href={item.href}>{item.title}</Link></h3>
             <p>{item.description}</p>
-            <Link href={item.href} className="local-story-read-more" aria-label={`Read more about ${item.title}`}>
-              Read More
+            <Link href={actionHref || item.href} className="local-story-read-more" aria-label={`${actionLabel} about ${item.title}`}>
+              {actionLabel}
             </Link>
           </div>
         </article>

@@ -10,6 +10,7 @@ import { DestinationsPage, RegionPage } from "@/components/pages/destinations";
 import { getRegion } from "@/data/regions";
 import { JourneyPage } from "@/components/pages/journey";
 import { getJourneyItinerary } from "@/data/journey-itineraries";
+import { JournalStoryPage, roadEastStoryPath } from "@/components/pages/journal-story";
 
 type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
@@ -56,6 +57,7 @@ export default async function Page({ params }: Props) {
     </main>
   );
   if (path === "/travel-ideas/") return <TravelIdeasPage />;
+  if (path === roadEastStoryPath) return <JournalStoryPage />;
   if (detailRoutes[path]) return <DetailPage path={path} />;
   return <StandardPage path={path} />;
 }

@@ -80,7 +80,7 @@ export const routeInfo: Record<string, { title: string; eyebrow: string; intro: 
   {
     "/about/": {
       title: "Journeys shaped by people",
-      eyebrow: "About Immerse Bhutan",
+      eyebrow: "About Immerse Bhutan",  
       intro:
         "We believe the finest way to know Bhutan is through those who call it home—and through the time and attention that meaningful travel deserves.",
       image: IMG.people,

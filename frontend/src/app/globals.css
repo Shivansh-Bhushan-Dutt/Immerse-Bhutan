@@ -1,5 +1,49 @@
 @import "tailwindcss";
 
+/* Journal article: title above the photograph, followed by a single reading column. */
+.journal-story-page { background: #f1eee9; color: #111; }
+.journal-story-shell { width: min(1140px, calc(100% - 64px)); margin-inline: auto; }
+.journal-story-title { padding-block: 48px 32px; text-align: center; }
+.journal-story-title h1 { color: #c65644; font-family: var(--font-body); font-size: 24px; font-weight: 700; text-transform: uppercase; line-height: 1.35; }
+.journal-story-cover img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.journal-story-body { padding-block: 26px 48px; }
+.journal-story-body p, .journal-story-body li { font-size: 18px; line-height: 1.55; }
+.journal-story-body p + p { margin-top: 20px; }
+.journal-story-body .journal-story-byline { text-align: center; font-size: 16px; font-style: italic; margin-bottom: 32px; }
+.journal-story-body .journal-story-intro { font-size: 20px; line-height: 1.45; }
+.journal-story-body hr { border: 0; border-top: 1px solid #80756b; margin-block: 28px; }
+.journal-story-body section { margin-top: 36px; }
+.journal-story-body h2 { font-family: var(--font-body); font-size: 20px; font-weight: 500; line-height: 1.4; margin-bottom: 20px; }
+.journal-story-figure { margin-block: 28px; }
+.journal-story-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.journal-story-body figcaption { font-size: 15px; line-height: 1.5; margin-top: 10px; }
+.journal-story-body .journal-story-callout { width: 60%; margin: 32px auto; color: #c65644; font-size: 20px; font-style: italic; line-height: 1.45; }
+.journal-story-photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; margin-block: 28px; }
+.journal-story-photo-pair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.journal-story-tips ul { list-style: disc; padding-left: 23px; }
+.journal-story-tips li + li { margin-top: 14px; }
+.journal-story-tips strong { font-weight: 500; }
+.journal-story-endnote { margin-top: 32px; border-top: 1px solid #80756b; padding-top: 24px; }
+.journal-story-endnote p { font-size: 14px; line-height: 1.5; }
+.journal-story-body a, .journal-story-breadcrumb a { text-decoration: underline; text-underline-offset: 4px; }
+.journal-story-body a:hover, .journal-story-breadcrumb a:hover { color: #c65644; }
+.journal-story-credits { margin-top: 20px; font-size: 14px; line-height: 1.5; }
+.journal-story-credits summary { cursor: pointer; width: fit-content; }
+.journal-story-credits ul { margin-top: 12px; padding-left: 20px; list-style: disc; }
+.journal-story-credits li { font-size: 14px; overflow-wrap: anywhere; }
+.journal-story-credits li + li { margin-top: 8px; }
+.journal-story-related .local-stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+.journal-story-breadcrumb { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; padding: 32px 24px; font-size: 14px; text-align: center; }
+@media (max-width: 760px) {
+  .journal-story-shell { width: calc(100% - 40px); }
+  .journal-story-title { padding-block: 32px 24px; }
+  .journal-story-title h1 { font-size: 22px; }
+  .journal-story-body { padding-block: 24px 32px; }
+  .journal-story-body .journal-story-callout { width: 100%; margin-block: 24px; }
+  .journal-story-photo-pair { grid-template-columns: 1fr; gap: 24px; }
+  .journal-story-page .journal-story-related .local-stories-grid { grid-template-columns: 1fr; }
+}
+
 /* Experience collection and editorial detail pages. */
 .experience-container { width: min(1140px, calc(100% - 64px)); margin-inline: auto; }
 .experience-index-intro { max-width: 880px; margin-inline: auto; padding: 52px 24px 38px; text-align: center; }
@@ -1050,6 +1094,23 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
 .company-page { max-width: 900px; margin-inline: auto; }
 .company-page h2 { margin-bottom: 20px; }
 .company-page p { margin-bottom: 28px; }
+/* Photo banners use the same centred display titles as Explore Bhutan. */
+.page-banner-image { position: relative; height: 78vh; min-height: 610px; }
+.page-banner-image > img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.page-banner-image h1 { position: absolute; inset: 50% 24px auto; transform: translateY(-50%); color: #fff; font-family: var(--font-display); font-size: clamp(64px, 7vw, 100px); font-weight: 500; line-height: 1.1; text-align: center; text-shadow: 0 2px 24px #0008; }
+.page-banner .page-banner-breadcrumb { padding-inline: max(6vw, calc((100vw - 1340px)/2)); }
+.page-banner-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.page-banner-breadcrumb li { display: flex; align-items: center; gap: 10px; }
+.page-banner-breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.page-banner-copy { padding: 24px max(6vw, calc((100vw - 1340px)/2)) 36px; color: var(--ink); text-align: left; }
+.page-banner-copy p { max-width: 900px; font-size: 18px; line-height: 1.6; }
+.travel-ideas-cards .local-stories-grid { row-gap: 40px; }
+@media (max-width: 760px) {
+  .page-banner-image { height: 60vh; min-height: 360px; max-height: 600px; }
+  .page-banner-image h1 { inset-inline: 20px; font-size: clamp(44px, 12vw, 76px); }
+  .page-banner-copy { padding: 22px 22px 30px; }
+  .page-banner .page-banner-breadcrumb { padding-inline: 22px; }
+}
 .page-hero {
   height: 78vh;
   min-height: 610px;

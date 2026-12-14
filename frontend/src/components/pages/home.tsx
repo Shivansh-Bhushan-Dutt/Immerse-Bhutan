@@ -49,7 +49,7 @@ export function Home() {
         <div className="story-copy">
           <h2>Our Story</h2>
           <p>
-            Of all the Himalayan countries, Bhutan holds a rare allure for travellers drawn to the romance of the past and the charm of a world that moves at its own pace. 
+            Of all the Himalayan countries, Bhutan holds a rare allure for travellers drawn<br /> to the romance of the past and the charm of a world that moves at its own pace. 
             <br />Begin to discover Bhutan through the people, places and encounters that make it so special. 
           </p>
           <Button href="/about/">Read More</Button>
