@@ -55,7 +55,14 @@ export const journeys = [
 export const articles = [
   {
     cat: "Travel Stories",
-    title: "The road east: notes from Bhutan’s quiet valleys",
+    title: "BHUTAN: THE COUNTRY THAT CHOSE HAPPINESS OVER GDP",
+    date: "18 March 2025",
+    image: IMG.village,
+    excerpt: "Follow the road into Bhutan’s quieter valleys, where mountain villages and everyday encounters invite you to slow down…",
+  },
+  {
+    cat: "Travel Stories",
+    title: "THE PHALLUS ON THE WALL: UNDERSTANDING BHUTAN'S UNUSUAL LANGUAGE OF FAITH",
     date: "18 March 2025",
     image: IMG.village,
     excerpt: "Follow the road into Bhutan’s quieter valleys, where mountain villages and everyday encounters invite you to slow down…",

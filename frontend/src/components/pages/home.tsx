@@ -12,7 +12,7 @@ function HeroArt() {
     <section className="hero-art">
       <img
         className="hero-image"
-        src="/Banner.png"
+        src="/Banner.jpeg"
         alt="A Bhutanese monastery in a Himalayan valley"
         fetchPriority="high"
       />
@@ -20,6 +20,13 @@ function HeroArt() {
         <h1>Curators</h1>
         <p>of INTERESTING TRAVEL STORIES</p>
       </div>
+      <p className="hero-intro">
+        <span>If you are an explorer and drawn to the magic of the Himalayas,</span>
+        <span>If travel is a fresh choice where rare encounters find you,</span>
+        <span>If you are drawn to the art of doing less and observing more,</span>
+        <span>If your heart longs for moments of stillness making time yours,</span>
+        <span>Then come, discover an exuberant expression of Bhutan, for the world, Bhutan, make it yours!</span>
+      </p>
     </section>
   );
 }
@@ -28,7 +35,7 @@ export function Home() {
   return (
     <main>
       <HeroArt />
-      <section className="manifesto">
+      {/* <section className="manifesto">
         <img
           className="manifesto-image"
           src="/Texture.png"
@@ -40,7 +47,7 @@ export function Home() {
           If you are an explorer and drawn to the magic of the Himalayas,<br /> If travel is a fresh choice where rare encounters find you,
           <br />If you are drawn to the art of doing less and observing more,<br /> If your heart longs for moments of stillness making time yours,<br /> Then come, discover an exuberant expression of Bhutan, for the world, Bhutan, make it yours! 
         </p>
-      </section>
+      </section> */}
       <section
         className="story photo-section"
         style={{ "--bg": `url(${IMG.story})` } as CSSProperties}
