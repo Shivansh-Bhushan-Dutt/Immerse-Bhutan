@@ -10,7 +10,8 @@ import { DestinationsPage, RegionPage } from "@/components/pages/destinations";
 import { getRegion } from "@/data/regions";
 import { JourneyPage } from "@/components/pages/journey";
 import { getJourneyItinerary } from "@/data/journey-itineraries";
-import { JournalStoryPage, roadEastStoryPath } from "@/components/pages/journal-story";
+import { JournalStoryPage } from "@/components/pages/journal-story";
+import { getJournalArticle, journalHref } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
@@ -22,9 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = `/${(await params).slug.join("/")}/`;
   if (!paths.includes(path)) return {};
   const info = getPageInfo(path);
+  const journalArticle = getJournalArticle(path);
+  const canonical = journalArticle ? journalHref(journalArticle) : path;
   return {
-    title: info.title, description: info.intro, alternates: { canonical: path },
-    openGraph: { title: info.title, description: info.intro, images: [info.image], type: "website", url: path },
+    title: info.title, description: info.intro, alternates: { canonical },
+    openGraph: { title: info.title, description: info.intro, images: [info.image], type: "website", url: canonical },
     ...(path === "/privacy/" || path === "/terms/" ? { robots: { index: false, follow: false } } : {}),
   };
 }
@@ -57,7 +60,7 @@ export default async function Page({ params }: Props) {
     </main>
   );
   if (path === "/travel-ideas/") return <TravelIdeasPage />;
-  if (path === roadEastStoryPath) return <JournalStoryPage />;
+  if (getJournalArticle(path)?.cat === "Travel Stories") return <JournalStoryPage path={path} />;
   if (detailRoutes[path]) return <DetailPage path={path} />;
   return <StandardPage path={path} />;
 }

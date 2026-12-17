@@ -1,4 +1,4 @@
-import { IMG, articles, journalHref, routeInfo, slugify } from "./site";
+import { IMG, articles, journalPaths, routeInfo, slugify } from "./site";
 import { companyPages } from "./company-pages";
 import { experiences } from "./experiences";
 import { regions, regionHref } from "./regions";
@@ -26,10 +26,10 @@ export const detailRoutes: Record<string, PageInfo> = Object.fromEntries([
     title: experience.title, image: experience.image,
     eyebrow: "Authentic experiences", intro: experience.lead,
   }]),
-  ...articles.map((article) => [journalHref(article), {
+  ...articles.flatMap((article) => journalPaths(article).map((path) => [path, {
     title: article.title, image: article.image, eyebrow: article.cat,
-    intro: "Field notes and local perspectives from the Immerse Bhutan travel journal.",
-  }]),
+    intro: article.excerpt,
+  }])),
   ...travelIdeas.map(([title, intro, image]) => [`/travel-ideas/${slugify(title)}/`, {
     title: `${title} in Bhutan`, intro, image, eyebrow: "Travel ideas",
   }]),

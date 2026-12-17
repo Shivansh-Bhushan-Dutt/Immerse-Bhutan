@@ -52,33 +52,64 @@ export const journeys = [
   },
 ];
 
-export const articles = [
+export type JournalArticle = {
+  id: string;
+  cat: string;
+  title: string;
+  slug: string;
+  aliases?: string[];
+  date: string;
+  dateTime: string;
+  image: string;
+  imageAlt: string;
+  excerpt: string;
+};
+
+// Keep IDs and slugs stable when editing a title. Story bodies are keyed by ID in journal-story-content.tsx.
+export const articles: JournalArticle[] = [
   {
+    id: "bhutan-happiness",
     cat: "Travel Stories",
     title: "BHUTAN: THE COUNTRY THAT CHOSE HAPPINESS OVER GDP",
+    slug: "bhutan-the-country-that-chose-happiness-over-gdp",
+    aliases: ["the-road-east-notes-from-bhutan-s-quiet-valleys"],
     date: "18 March 2025",
+    dateTime: "2025-03-18",
     image: IMG.village,
-    excerpt: "Follow the road into Bhutan’s quieter valleys, where mountain villages and everyday encounters invite you to slow down…",
+    imageAlt: "Traditional Bhutanese buildings beneath forested mountains and snowy peaks",
+    excerpt: "What happens when a country asks economic growth to serve a better life? Explore Bhutan’s approach to happiness, culture and the natural world…",
   },
   {
+    id: "bhutan-language-of-faith",
     cat: "Travel Stories",
     title: "THE PHALLUS ON THE WALL: UNDERSTANDING BHUTAN'S UNUSUAL LANGUAGE OF FAITH",
+    slug: "the-phallus-on-the-wall-understanding-bhutan-s-unusual-language-of-faith",
     date: "18 March 2025",
-    image: IMG.village,
-    excerpt: "Follow the road into Bhutan’s quieter valleys, where mountain villages and everyday encounters invite you to slow down…",
+    dateTime: "2025-03-18",
+    image: "/images/journal/bhutan-protective-wall-paintings.jpg",
+    imageAlt: "Protective phallus paintings on a traditional house near Chimi Lhakhang in Bhutan",
+    excerpt: "Look beyond the surprise of Bhutan’s painted walls to discover stories of protection, Drukpa Kunley and the living traditions around Chimi Lhakhang…",
   },
   {
+    id: "best-time-to-visit",
     cat: "Good Questions",
     title: "When is the best time to visit Bhutan?",
+    slug: "when-is-the-best-time-to-visit-bhutan",
     date: "06 February 2025",
+    dateTime: "2025-02-06",
     image: IMG.valley,
+    imageAlt: "A river winding between mountain slopes in Bhutan",
     excerpt: "Spring blossoms, clear autumn skies or quieter winter days—discover the season that suits the Bhutan you want to experience…",
   },
   {
+    id: "bhutan-weavers",
     cat: "HyperLocal",
     title: "Patterns of place: meeting Bhutan’s weavers",
+    slug: "patterns-of-place-meeting-bhutan-s-weavers",
     date: "24 January 2025",
+    dateTime: "2025-01-24",
     image: IMG.people,
+    imageAlt: "A gathering at an archery ground in Bhutan",
     excerpt: "Look closer at the colours, patterns and patient craftsmanship that carry Bhutan’s weaving traditions from one generation to the next…",
   },
 ];
@@ -154,6 +185,14 @@ export function slugify(value: string) {
   return value.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export function journalHref(article: (typeof articles)[number]) {
-  return `/travel-journal/${slugify(article.cat)}/${slugify(article.title)}/`;
+export function journalHref(article: JournalArticle) {
+  return `/travel-journal/${slugify(article.cat)}/${article.slug}/`;
+}
+
+export function journalPaths(article: JournalArticle) {
+  return [journalHref(article), ...(article.aliases || []).map((slug) => `/travel-journal/${slugify(article.cat)}/${slug}/`)];
+}
+
+export function getJournalArticle(path: string) {
+  return articles.find((article) => journalPaths(article).includes(path));
 }

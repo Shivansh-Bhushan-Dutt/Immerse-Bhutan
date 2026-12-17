@@ -68,7 +68,6 @@ export function JourneyPage({ path }: { path: string }) {
         <CustomiseJourney href={enquiryHref} compact />
       </section>
       <section className="journey-related journey-wide-shell" aria-labelledby="journey-related-heading"><h2 id="journey-related-heading">Other Journeys You Might Also Like</h2><div className="journey-related-grid">{related.map((item) => <Link href={item.href} key={item.href} className="journey-related-card"><img src={item.image} alt={item.imageAlt} width={600} height={400} loading="lazy" decoding="async" /><h3>{item.title}</h3><p>{item.meta}</p></Link>)}</div></section>
-      <div className="journey-wide-shell"><details className="journey-photo-credits"><summary>Photography credits</summary><ul>{photoCredits.map((credit) => <li key={credit.image}><a href={credit.source} target="_blank" rel="noreferrer">{credit.title.replace(/^File:/, "")}</a>{" — "}{credit.author}{" · "}<a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license}</a>{". Displayed with a crop; region photographs converted to WebP."}</li>)}</ul></details></div>
       <nav className="journey-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/journeys/">Journeys</Link><span aria-hidden="true">/</span><span aria-current="page">{journey.title}</span></nav>
       <Newsletter />
     </main>
