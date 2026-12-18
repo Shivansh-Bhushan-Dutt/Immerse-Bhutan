@@ -7,10 +7,10 @@
 .journal-story-title h1 { color: #c65644; font-family: var(--font-body); font-size: 24px; font-weight: 700; text-transform: uppercase; line-height: 1.35; }
 .journal-story-cover img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .journal-story-body { padding-block: 26px 48px; }
-.journal-story-body p, .journal-story-body li { font-size: 18px; line-height: 1.55;  }
+.journal-story-body p, .journal-story-body li { font-size: 18px; line-height: 1.6; font-weight: 300; color: #333333; }
 .journal-story-body p + p { margin-top: 20px; }
 .journal-story-body .journal-story-byline { text-align: center; font-size: 16px; font-style: italic; margin-bottom: 32px; }
-.journal-story-body .journal-story-intro { font-size: 20px; line-height: 1.45; }
+.journal-story-body .journal-story-intro { font-size: 20px; line-height: 1.45; font-weight: 500; color: #111111;}
 .journal-story-body hr { border: 0; border-top: 1px solid #80756b; margin-block: 28px; }
 .journal-story-body section { margin-top: 36px; }
 .journal-story-body h2 { font-family: var(--font-body); font-size: 20px; font-weight: 500; line-height: 1.4; margin-bottom: 20px; }

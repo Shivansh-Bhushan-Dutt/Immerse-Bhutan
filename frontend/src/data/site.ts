@@ -23,6 +23,7 @@ export const IMG = {
     "https://images.unsplash.com/photo-1579611554253-fcee61e1e5a8?auto=format&fit=crop&w=1400&q=88",
   people:
     "https://images.unsplash.com/photo-1689794230070-a63fbcab9f96?auto=format&fit=crop&w=1400&q=88",
+  concert: "/images/journal/concert.jpg",
 };
 
 export const destinations = [
@@ -75,8 +76,8 @@ export const articles: JournalArticle[] = [
     aliases: ["the-road-east-notes-from-bhutan-s-quiet-valleys"],
     date: "18 March 2025",
     dateTime: "2025-03-18",
-    image: IMG.village,
-    imageAlt: "Traditional Bhutanese buildings beneath forested mountains and snowy peaks",
+    image: IMG.concert,
+    imageAlt: "Ed Sheeran performed at Changlimithang Stadium in Thimphu, Bhutan",
     excerpt: "What happens when a country asks economic growth to serve a better life? Explore Bhutan’s approach to happiness, culture and the natural world…",
   },
   {

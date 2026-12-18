@@ -30,8 +30,8 @@ export function PhallusStoryContent() {
       <p className="journal-story-callout">What may initially look like an eccentric piece of folk art is, in fact, an expression of deeply rooted beliefs about life, protection and prosperity.</p>
 
       <figure className="journal-story-figure">
-        <img src="/images/regions/chimi-lhakhang.webp" alt="Chimi Lhakhang temple in the Punakha valley" loading="lazy" decoding="async" />
-        <figcaption>Chimi Lhakhang, a living place of worship associated with Drukpa Kunley.</figcaption>
+        <img src="/images/journal/Punakha-village.jpg" alt="Chimi Lhakhang temple in the Punakha valley" loading="lazy" decoding="async" />
+        <figcaption>Traditional phallus paintings on a Bhutanese village house, symbolising fertility, protection and good fortune.</figcaption>
       </figure>
     </section>
 
@@ -41,17 +41,6 @@ export function PhallusStoryContent() {
       <p>Established in 1499, the monastery is dedicated to Drukpa Kunley and is popularly known as the Temple of Fertility. Reaching it is an experience in itself. A gentle walk through paddy fields and traditional settlements leads visitors to the hilltop monastery. The landscape is peaceful, with rural homes, green fields and the mountains of Punakha creating a beautiful setting.</p>
       <p>Inside the monastery, the story of the Divine Madman becomes tangible. Wooden phallic objects associated with Drukpa Kunley are preserved as religious relics. Pilgrims, including couples hoping to have children, visit the monastery to receive blessings. A traditional blessing involves gently placing a wooden phallus on the devotee's head.</p>
       <p>For visitors unfamiliar with the custom, the ritual can seem unexpected. But for those who come seeking blessings, it is a meaningful expression of faith and hope. The monastery is not simply a place to see unusual religious objects. It offers an opportunity to understand how local beliefs, Buddhist traditions and centuries-old folklore coexist in everyday Bhutanese life.</p>
-
-      <div className="journal-story-photo-pair">
-        <figure>
-          <img src="/images/regions/punakha-dzong.webp" alt="Punakha Dzong in its riverside setting" loading="lazy" decoding="async" />
-          <figcaption>Punakha’s sacred architecture offers another perspective on the valley.</figcaption>
-        </figure>
-        <figure>
-          <img src="/images/regions/punakha-bridge.webp" alt="A prayer-flag suspension bridge in Punakha" loading="lazy" decoding="async" />
-          <figcaption>Make time for the landscape and everyday paths between your visits.</figcaption>
-        </figure>
-      </div>
     </section>
 
     <section aria-labelledby="faith-living-tradition">
@@ -61,6 +50,16 @@ export function PhallusStoryContent() {
       <p>Bhutan offers a rather different visual language. Here, a symbol associated with sexuality and fertility can also serve a protective religious purpose. Humour can coexist with devotion. An image that might be considered inappropriate in another cultural setting can be displayed openly on a family home. It is a reminder that religious traditions are not always expressed through the symbols that outsiders expect.</p>
       <p className="journal-story-callout">The distinction between the sacred and the profane is often much more culturally specific than we imagine.</p>
       <p>And perhaps that is one of the most valuable things about travelling: discovering that something we initially find unusual can have an entirely different meaning within another society.</p>
+        <div className="journal-story-photo-pair">
+        <figure>
+          <img src="/images/journal/village-bistro.jpg" alt="Punakha Dzong in its riverside setting" loading="lazy" decoding="async" />
+          <figcaption>Age-old beliefs expressed through colourful folk art on the walls of a local Bhutanese bistro.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/journal/Bhutanese-shops.jpg" alt="A prayer-flag suspension bridge in Punakha" loading="lazy" decoding="async" />
+          <figcaption>A local Bhutanese restaurant with traditional arch. and culturally significant wall paintings.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section aria-labelledby="faith-living-tradition">

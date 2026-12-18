@@ -6,6 +6,8 @@ const photographs = {
   village: "/images/regions/ura-village.webp",
   temple: "/images/regions/kurjey-lhakhang.webp",
   weaving: "/images/experiences/weaving.jpg",
+  Bhutanese: "/images/journal/Laughing-bhutanes.jpg",
+  shop: "/images/journal/shop.jpg",
 };
 
 function HappinessStoryContent() {
@@ -25,7 +27,7 @@ function HappinessStoryContent() {
             <p>In 1972, Bhutan's Fourth King, Jigme Singye Wangchuck, introduced an idea that would eventually become one of the country's most recognised contributions to global development thinking: Gross National Happiness (GNH).</p>
             <p>The idea was deceptively simple. Instead of judging the success of a country primarily by the growth of its Gross Domestic Product, why not consider whether its people were actually living better, healthier and more meaningful lives?</p>
             <p>GDP measures the monetary value of goods and services produced within a country. It tells us how much an economy produces, but not necessarily whether people are healthy, whether communities are thriving, whether the environment is deteriorating or whether people have time for their families.</p>
-            <p>Bhutan wanted to look at the bigger picture.It did not reject economic growth. It questioned whether economic growth, by itself, could be considered development.
+            <p>Bhutan wanted to look at the bigger picture. It did not reject economic growth. It questioned whether economic growth, by itself, could be considered development.
               This distinction matters. GNH is not a national happiness contest, nor is it a government asking people whether they smile enough. It is a development philosophy that places human well-being at the centre of public policy.</p>
             <section className="journal-story-tips" aria-labelledby="story-tips">
             <h2 id="story-tips">The philosophy rests on four pillars:</h2>
@@ -43,8 +45,8 @@ function HappinessStoryContent() {
           <p className="journal-story-callout">Perhaps the most important distinction is this: <strong>In Bhutan, economic development is considered a means to a better life, not the definition of one.</strong></p>
  
             <figure className="journal-story-figure">
-              <img src={photographs.village} alt="Traditional houses clustered in Ura village in the Bumthang valleys" loading="lazy" decoding="async" />
-              <figcaption>Ura village, where the built landscape and the valley belong to the same view.</figcaption>
+              <img src={photographs.Bhutanese} alt="Traditional houses clustered in Ura village in the Bumthang valleys" loading="lazy" decoding="async" />
+              <figcaption>Shared laughter and simple joys, reflecting the warmth of everyday life in Bhutan.</figcaption>
             </figure>
           </section>
 
@@ -57,17 +59,6 @@ function HappinessStoryContent() {
             <p className="journal-story-callout">How many visitors can the country accommodate without compromising the things that make it worth visiting?</p>
             <p>Of course, this model has its critics. Higher travel costs can make Bhutan inaccessible to many travellers, and the tourism industry must also generate livelihoods for local communities. 
               But the underlying principle remains significant. A destination does not necessarily become more successful simply because it welcomes more people.</p>
-            
-            <div className="journal-story-photo-pair">
-              <figure>
-                <img src={photographs.temple} alt="The temple buildings of Kurjey Lhakhang in Bumthang" loading="lazy" decoding="async" />
-                <figcaption>Kurjey Lhakhang, a place to discover with local context and care.</figcaption>
-              </figure>
-              <figure>
-                <img src={photographs.weaving} alt="A Bhutanese artisan weaving a patterned textile on a loom" loading="lazy" decoding="async" />
-                <figcaption>A closer look at the patience and skill behind a handwoven textile.</figcaption>
-              </figure>
-            </div>
           </section>
 
           <section aria-labelledby="story-villages-2">
@@ -100,6 +91,16 @@ function HappinessStoryContent() {
               One of its underlying observations is particularly relevant to the idea of Gross National Happiness.</p>
             <p>In many modern societies, life is organised around efficiency, schedules, productivity and the continuous acquisition of things. Bhutan offers a different perspective, where community, spirituality, cultural traditions and an acceptance of impermanence remain important parts of everyday life. Perhaps Bhutan's greatest lesson is not that people need fewer possessions to be happy.</p>
             <p className="journal-story-callout">It is that material possessions are only one part of a meaningful life.</p>
+             <div className="journal-story-photo-pair">
+              <figure>
+                <img src={photographs.temple} alt="The temple buildings of Kurjey Lhakhang in Bumthang" loading="lazy" decoding="async" />
+                <figcaption>Kurjey Lhakhang, a place to discover with local context and care.</figcaption>
+              </figure>
+              <figure>
+                <img src={photographs.shop} alt="A Bhutanese artisan weaving a patterned textile on a loom" loading="lazy" decoding="async" />
+                <figcaption>A smiling shopkeeper at her village store, offering a glimpse into everyday life in Bhutan.</figcaption>
+              </figure>
+            </div>
           </section>
 
           <section aria-labelledby="story-traditions-2">
@@ -119,7 +120,7 @@ function HappinessStoryContent() {
           </section>
 
           <footer className="journal-story-endnote">
-            <p>Explore <Link href="/explore-bhutan/bumthang/">Bumthang</Link> or <Link href="/contact/">talk to us</Link> about a journey with time for the places and people along the way.</p>
+            <p>Explore <Link href="/explore-bhutan/thimphu/">Thimphu</Link> or <Link href="/contact/">talk to us</Link> about a journey with time for the places and people along the way.</p>
             <p>Enjoyed this story? Join our newsletter below for more local perspectives, thoughtful journeys and discoveries from Bhutan.</p>
           </footer>
   </>;
