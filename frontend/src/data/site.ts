@@ -19,12 +19,13 @@ export const IMG = {
     "https://images.unsplash.com/photo-1753541042487-b3652f1a3f64?auto=format&fit=crop&w=1400&q=88",
   village:
     "https://images.unsplash.com/photo-1638245771029-9bdb1e3e7a01?auto=format&fit=crop&w=1400&q=88",
-  valley:
-    "https://images.unsplash.com/photo-1579611554253-fcee61e1e5a8?auto=format&fit=crop&w=1400&q=88",
   people:
     "https://images.unsplash.com/photo-1689794230070-a63fbcab9f96?auto=format&fit=crop&w=1400&q=88",
   concert: "/images/journal/concert.jpg",
   gangtey: "/images/regions/phobjikha-valley.webp",
+  dzong: "/images/regions/paro-dzong.webp",
+  jakar: "/images/regions/jakar-dzong.webp", 
+  valley: "/images/regions/paro-valley.webp", 
 };
 
 export const destinations = [
@@ -39,13 +40,13 @@ export const journeys = [
     title: "Whispers of the Himalayas: A Luxury Passage Through Bhutan",
     meta: "10 days · Paro, Thimphu & Punakha",
     text: "An unhurried introduction to ancient valleys, generous tables and living tradition.",
-    image: IMG.tiger,
+    image: IMG.dzong,
   },
   {
     title: "Bhutan: In the Land of the Thunder Dragon",
     meta: "8 days · central Bhutan",
     text: "Follow quiet roads through forest passes and deeply rooted communities.",
-    image: IMG.village,
+    image: IMG.jakar,
   },
   {
     title: "Bhutan: Of Sacred Paths & Timeless Traditions",

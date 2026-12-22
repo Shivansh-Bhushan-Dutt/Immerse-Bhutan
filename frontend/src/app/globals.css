@@ -1804,8 +1804,6 @@ body:has(.experience-lightbox[open]) { overflow: hidden; }
 .journey-facts dd { font-size: 16px; line-height: 1.5; }
 .journey-introduction strong { font-weight: 500; }
 .journey-audience { margin-bottom: 10px; }
-.journey-destinations a { text-decoration: underline; text-underline-offset: 4px; }
-.journey-destinations a:hover { color: #c65644; }
 .journey-description { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 64px; padding-block: 50px 40px; }
 .journey-highlights h2 { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
 .journey-highlights > p { margin-bottom: 20px; }

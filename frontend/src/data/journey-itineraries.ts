@@ -105,7 +105,7 @@ const content: JourneyContent[] = [
   },
   {
     days: 6, image: photos.valley.src, imageAlt: photos.valley.alt,
-    destinations: "Thimphu, Punakha, Paro,Wangdue",
+    destinations: "Thimphu, Punakha, Paro, Wangdue",
     bestTime: "March to May and September to November",
     themes: "Culture, Spirituality, Nature & Living Heritage",
     perfectFor: "Culturally curious travellers, first-time visitors and those seeking an introduction to Bhutan's spiritual and cultural heritage.",
