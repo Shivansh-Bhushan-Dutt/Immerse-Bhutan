@@ -24,12 +24,14 @@ export const IMG = {
   people:
     "https://images.unsplash.com/photo-1689794230070-a63fbcab9f96?auto=format&fit=crop&w=1400&q=88",
   concert: "/images/journal/concert.jpg",
+  gangtey: "/images/regions/phobjikha-valley.webp",
 };
 
 export const destinations = [
   ["Paro", IMG.paro],
   ["Thimphu", IMG.thimphu],
   ["Punakha", IMG.punakha],
+  ["Gangtey", IMG.gangtey],
   ["Bumthang", IMG.bumthang],
 ];
 export const journeys = [
@@ -128,7 +130,7 @@ export const routeInfo: Record<string, { title: string; eyebrow: string; intro: 
       title: "Explore Bhutan",
       eyebrow: "Explore Bhutan",
       intro:
-        "Each valley has its own rhythm, stories and relationship with the land. Begin your journey through four distinct places.",
+        "Each valley has its own rhythm, stories and relationship with the land. Begin your journey through five distinct places.",
       image: IMG.hero,
     },
     "/experiences/": {
@@ -165,11 +167,11 @@ export const routeInfo: Record<string, { title: string; eyebrow: string; intro: 
       image: IMG.paro,
     },
     "/contact/": {
-      title: "Begin a conversation",
+      title: "Contact Us",
       eyebrow: "Contact us",
       intro:
         "Tell us what draws you to Bhutan. We will listen, ask good questions and begin shaping your journey.",
-      image: IMG.river,
+      image: "/images/regions/punakha-dzong.webp",
     },
   };
 

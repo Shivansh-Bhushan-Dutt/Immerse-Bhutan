@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Link, Logo } from "../ui";
+import { destinations } from "@/data/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -28,7 +29,7 @@ export function Header() {
           <div className="nav-drop">
             <Link href="/explore-bhutan/">Explore Bhutan</Link>
             <div className="dropdown">
-              {["Paro", "Thimphu", "Punakha", "Bumthang"].map((x) => (
+              {destinations.map(([x]) => (
                 <Link key={x} href={`/explore-bhutan/${x.toLowerCase()}/`}>
                   {x}
                 </Link>

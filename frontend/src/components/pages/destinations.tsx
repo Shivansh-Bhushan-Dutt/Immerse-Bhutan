@@ -55,13 +55,13 @@ export function DestinationsPage() {
       <PageBanner title="Explore Bhutan" image="/images/regions/punakha-dzong.webp" imageAlt="Punakha Dzong and its riverside setting in Bhutan" breadcrumbs={[{ label: "Explore Bhutan" }]} fullHeight />
       <section className="destination-introduction destination-index-introduction" aria-labelledby="destination-introduction-heading">
         <h2 id="destination-introduction-heading">A kingdom of valleys, each with a story of its own</h2>
-        <p>Bhutan is a landscape of connections: mountain paths and sacred places, working fields and creative hands, stories carried between one valley and the next. From Paro’s cliffside monastery to the daily life of Thimphu, the rivers of Punakha and the sacred valleys of Bumthang, every place offers a different way into the kingdom.</p>
+        <p>Bhutan is a landscape of connections: mountain paths and sacred places, working fields and creative hands, stories carried between one valley and the next. From Paro’s cliffside monastery to the daily life of Thimphu, the rivers of Punakha, Gangtey’s open landscapes and the sacred valleys of Bumthang, every place offers a different way into the kingdom.</p>
         <p>Choose a region on the map and begin to discover its character. We will help you bring these places together at a pace that makes room for the people and moments along the way.</p>
       </section>
       <section className="destination-shell destination-map-section" aria-labelledby="bhutan-regions-heading">
         <div className="destination-map-art"><BhutanMap /></div>
         <div className="destination-region-cards">
-          <h2 id="bhutan-regions-heading" className="sr-only">Explore Bhutan’s four regions</h2>
+          <h2 id="bhutan-regions-heading" className="sr-only">Explore Bhutan’s {regions.length} regions</h2>
           {regions.map((region) => <Link className="destination-region-card" href={regionHref(region)} key={region.slug}>
             <div className="destination-region-photo"><img src={region.image} alt={region.imageAlt} width={480} height={640} loading="lazy" decoding="async" /></div>
             <h3>{region.name}</h3>
@@ -77,6 +77,8 @@ export function DestinationsPage() {
 export function RegionPage({ path }: { path: string }) {
   const region = getRegion(path)!;
   const otherRegions = regions.filter((item) => item.slug !== region.slug);
+  const imagePaths = new Set([region.image, ...region.gallery.map((image) => image.src)]);
+  const photoCredits = credits.filter((item) => imagePaths.has(item.image));
   return (
     <main className="destination-page">
       <header className="destination-introduction region-introduction"><h1>{region.name}</h1><h2>{region.tagline}</h2><p>{region.intro}</p></header>
@@ -102,7 +104,7 @@ export function RegionPage({ path }: { path: string }) {
           </div>
           <aside className="region-perspective"><p>{region.perspective}</p></aside>
         </div>
-        <section className="destination-shell region-gallery" aria-labelledby="region-gallery-heading">
+        <section className={`destination-shell region-gallery${region.gallery.length === 3 ? " region-gallery-three" : ""}`} aria-labelledby="region-gallery-heading">
           <header className="destination-section-heading"><h2 id="region-gallery-heading">{region.name} in Pictures</h2><p>A few glimpses to inspire a closer look.</p></header>
           <ExperienceGallery images={region.gallery} label={`${region.name} photographs`} />
         </section>
@@ -115,6 +117,10 @@ export function RegionPage({ path }: { path: string }) {
         <header className="destination-section-heading"><h2 id="other-regions-heading">Our Other Regions</h2><p>Let your journey continue into another valley.</p></header>
         <div className="region-other-grid">{otherRegions.map((item) => <Link className="region-other-card" href={regionHref(item)} key={item.slug}><img src={item.image} alt={item.imageAlt} width={600} height={400} loading="lazy" decoding="async" /><h3>{item.name}</h3></Link>)}</div>
       </section>
+      {/* {photoCredits.length > 0 && <details className="destination-shell destination-photo-credits">
+        <summary>Photograph credits</summary>
+        <ul>{photoCredits.map((item) => <li key={item.image}><a href={item.source} target="_blank" rel="noreferrer">{item.title}</a> by {item.author}, <a href={item.licenseUrl} target="_blank" rel="noreferrer">{item.license}</a>. Resized and cropped for display.</li>)}</ul>
+      </details>} */}
       <DestinationBreadcrumb name={region.name} />
       <Newsletter />
     </main>

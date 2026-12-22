@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { submitForm } from "@/lib/api";
 import { Button, Link } from "../ui";
 
-export function FormBlock({ trade = false, journey = false }: { trade?: boolean; journey?: boolean }) {
+export function FormBlock({ trade = false, journey = false, contactPage = false }: { trade?: boolean; journey?: boolean; contactPage?: boolean }) {
   const [sent, setSent] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -18,6 +18,7 @@ export function FormBlock({ trade = false, journey = false }: { trade?: boolean;
       await submitForm("enquiries", {
         ...Object.fromEntries(form),
         consent: form.get("consent") === "on",
+        ...(contactPage ? { newsletter: form.get("newsletter") === "on" } : {}),
         type: trade ? "trade" : journey ? "journey" : "general",
         ...(journey ? { travellers: Number(form.get("travellers")), journey: new URL(window.location.href).searchParams.get("journey") || undefined } : {}),
       });
@@ -41,12 +42,12 @@ export function FormBlock({ trade = false, journey = false }: { trade?: boolean;
   return (
     <form className="contact-form" onSubmit={submit} aria-busy={pending}>
       <div className="form-row">
-        <label>Full name<input name="name" autoComplete="name" required maxLength={120} /></label>
-        <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+        <label>{contactPage ? "Name" : "Full name"}<input name="name" autoComplete="name" required maxLength={120} /></label>
+        <label>{contactPage ? "Email" : "Email address"}<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
       </div>
       <div className="form-row">
-        <label>Country code & phone<input name="phone" type="tel" autoComplete="tel" required minLength={5} maxLength={40} /></label>
-        <label>Country of residence<input name="country" autoComplete="country-name" required maxLength={100} /></label>
+        <label>{contactPage ? "Phone Number" : "Country code & phone"}<input name="phone" type="tel" autoComplete="tel" required minLength={5} maxLength={40} /></label>
+        {!contactPage && <label>Country of residence<input name="country" autoComplete="country-name" required maxLength={100} /></label>}
       </div>
       {journey && (
         <div className="form-row">
@@ -54,9 +55,13 @@ export function FormBlock({ trade = false, journey = false }: { trade?: boolean;
           <label>Number of travellers<input name="travellers" type="number" min="1" max="100" required /></label>
         </div>
       )}
-      <label>{trade ? "Tell us about your business" : "What would you love to experience?"}
+      <label>{contactPage ? "Message" : trade ? "Tell us about your business" : "What would you love to experience?"}
         <textarea name="message" required rows={5} minLength={10} maxLength={5000} />
       </label>
+      {contactPage && <label className="consent contact-newsletter-choice">
+        <input name="newsletter" type="checkbox" />
+        <span><strong>Sign up for newsletter</strong><span>Keep me updated with occasional Bhutan stories, experiences and travel ideas.</span></span>
+      </label>}
       <div className="honeypot" aria-hidden="true">
         <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
@@ -66,7 +71,7 @@ export function FormBlock({ trade = false, journey = false }: { trade?: boolean;
       </label>
       {error && <p className="form-error" role="alert">{error}</p>}
       <button className="button" type="submit" disabled={pending}>
-        {pending ? "Saving enquiry…" : "Send enquiry"}
+        {pending ? "Saving enquiry…" : contactPage ? "Get In Touch" : "Send enquiry"}
       </button>
     </form>
   );

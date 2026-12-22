@@ -1,4 +1,5 @@
 import { footerLogos, footerNavigation } from "@/data/footer";
+import { contact } from "@/data/contact";
 import { Link } from "../ui";
 import { SocialIcon, type SocialPlatform } from "./social-icon";
 
@@ -24,9 +25,7 @@ export function Footer() {
         ) : <Link key={href} href={href}>{label}</Link>)}
       </nav>
       <div className="footer-contact-row">
-        {process.env.CONTACT_EMAIL ? (
-          <a href={`mailto:${process.env.CONTACT_EMAIL}`}>{process.env.CONTACT_EMAIL}</a>
-        ) : <Link href="/contact/">Contact Immerse Bhutan</Link>}
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </div>
       <nav className="footer-socials" aria-label="Social media">
         {socialProfiles.map(({ platform, url }) => (

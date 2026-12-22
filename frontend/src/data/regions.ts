@@ -1,6 +1,6 @@
 import { IMG } from "./site";
 
-export type RegionSlug = "paro" | "thimphu" | "punakha" | "bumthang";
+export type RegionSlug = "paro" | "thimphu" | "punakha" | "gangtey" | "bumthang";
 type Photo = { src: string; alt: string };
 type Region = {
   slug: RegionSlug;
@@ -118,6 +118,37 @@ export const regions: Region[] = [
       { src: photo("punakha-bridge"), alt: "The suspension bridge in Punakha" },
       { src: photo("khamsum-chorten"), alt: "Khamsum Yulley Namgyal Chorten in the Punakha valley" },
       { src: photo("chimi-lhakhang"), alt: "Chimi Lhakhang in Punakha" },
+    ],
+  },
+  {
+    slug: "gangtey", name: "Gangtey", tagline: "Open meadows, sacred traditions and the valley of the cranes",
+    summary: "Monastery visits, village paths and wintering black-necked cranes in the Phobjikha Valley.",
+    intro: "Gangtey invites you into the open landscapes of the Phobjikha Valley, where a monastery looks across meadows and forested slopes. Walk between village surroundings and quiet woodland, learn about the valley’s conservation work and leave time simply to take in the view. In winter, black-necked cranes add another reason to look closely at this landscape and the people who care for it.",
+    image: IMG.gangtey, imageAlt: "The broad Phobjikha Valley near Gangtey beneath clouds and forested hills",
+    story: [
+      "The pleasure of Gangtey is in the relationship between its sacred places and its open valley. Gangtey Goemba gives context to the area’s religious heritage, while the surrounding paths bring you closer to a landscape of working farms, villages and wetland habitat.",
+      "Give the valley time beyond a brief stop on the road. Balance a monastery visit with a considered walk and a conversation about conservation. During the cranes’ winter stay, watch from a respectful distance and let local guidance shape your time around their habitat.",
+    ],
+    placesIntro: "Discover the monastery and the valley together, with time for local paths, village life and an introduction to crane conservation.",
+    highlights: [
+      { title: "Gangtey Goemba", text: "The monastery is an important centre of the Nyingma tradition associated with Pema Lingpa. Explore its architecture and setting with a local guide, observing the customs of an active place of worship." },
+      { title: "Phobjikha Valley", text: "Take in the broad valley, its cultivated surroundings and wetland landscape. Keep to suitable paths and leave room for the land to remain a habitat as well as a place to visit." },
+      { title: "Gangtey Nature Trail", text: "A guided walk connects woodland, meadow views and village surroundings. Choose a route that suits your comfort, the weather and local access advice, with time to pause along the way." },
+      { title: "Black-necked Crane Education Centre", text: "Learn about the valley’s winter visitors and the conservation work associated with their habitat. In crane season, follow local advice on quiet observation and keep a generous distance from the birds." },
+    ],
+    seasons: [
+      { title: "Autumn & winter", text: "The wintering cranes make this a rewarding time for birdwatching when they are present. Their arrival and departure follow the season, so confirm local observations when planning. Prepare for cold mornings and evenings." },
+      { title: "Spring", text: "Combine monastery visits with valley walks as conditions allow. The changing landscape offers its own appeal after the winter crane season." },
+      { title: "Summer", text: "Rain brings greener views and can affect trails and road journeys. Keep outdoor plans flexible and bring suitable footwear." },
+    ],
+    explore: "Pair Gangtey Goemba with a valley walk and a visit focused on conservation. Allow time to settle into the landscape rather than adding Gangtey as a rushed diversion between longer drives.",
+    culture: "The monastery, farms and villages belong to an active community. Follow temple guidance, ask before photographing people, and respect the valley’s wetland habitat and its seasonal birds.",
+    perspective: "Gangtey rewards a quiet approach: a slow walk, a wider view and an understanding that the landscape is shared with the people and wildlife who depend on it.",
+    why: ["Choose Gangtey for open landscapes, contemplative walks and a closer connection with Bhutan’s conservation story. It offers a different rhythm from the busier valleys and makes a natural addition to a journey shaped around culture and time outdoors.", "We plan your visit around your walking preferences, the mountain weather and the season, with space for local context and unhurried discovery."],
+    gallery: [
+      { src: IMG.gangtey, alt: "The Phobjikha Valley and its forested hills" },
+      { src: "/images/regions/gangtey-monastery.webp", alt: "The decorated façade of Gangtey Goemba" },
+      { src: "/images/experiences/Exp2(4).jpg", alt: "Gangtey village and its monastery among mountain slopes" },
     ],
   },
   {

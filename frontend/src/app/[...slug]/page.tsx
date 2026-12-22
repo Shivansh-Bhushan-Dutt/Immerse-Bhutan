@@ -12,6 +12,7 @@ import { JourneyPage } from "@/components/pages/journey";
 import { getJourneyItinerary } from "@/data/journey-itineraries";
 import { JournalStoryPage } from "@/components/pages/journal-story";
 import { getJournalArticle, journalHref } from "@/data/site";
+import { ContactPage } from "@/components/pages/contact";
 
 type Props = { params: Promise<{ slug: string[] }> };
 export const dynamicParams = false;
@@ -41,6 +42,7 @@ export default async function Page({ params }: Props) {
     return <main><PageHero info={info} /><section className="company-page section-pad"><h2>{info.heading}</h2><p>{info.text}</p><Button href="/contact/">{info.cta}</Button></section></main>;
   }
   if (path === "/explore-bhutan/") return <DestinationsPage />;
+  if (path === "/contact/") return <ContactPage />;
   if (getRegion(path)) return <RegionPage path={path} />;
   if (path === "/journeys/") return <ListingPage kind="journeys" />;
   if (getJourneyItinerary(path)) return <JourneyPage path={path} />;

@@ -43,7 +43,10 @@ export function JourneyPage({ path }: { path: string }) {
           <div><JourneyFactIcon kind="themes" /><dt>Signature Themes</dt><dd>{journey.themes}</dd></div>
         </dl>
         <p className="journey-audience"><strong>Perfect For:</strong> {journey.perfectFor}</p>
-        <p className="journey-destinations"><strong>Destinations:</strong> {journey.destinations}</p>
+        <p className="journey-destinations"><strong>Destinations:</strong> {journey.destinations.split(", ").map((destination, index) => {
+          const region = regions.find((item) => destination.toLowerCase().startsWith(item.name.toLowerCase()));
+          return <span key={destination}>{index > 0 && ", "}{region ? <Link href={regionHref(region)}>{destination}</Link> : destination}</span>;
+        })}</p>
       </section>
       <section id="description" className="journey-description journey-shell" aria-labelledby="journey-highlights-heading">
         <div className="journey-highlights"><h2 id="journey-highlights-heading">Program Highlights</h2><p>The encounters and places that give this journey its character:</p><ul>{journey.highlights.map((highlight) => <li key={highlight.title}><strong>{highlight.title}:</strong> {highlight.text}</li>)}</ul></div>

@@ -126,5 +126,21 @@
     "author": "C980040",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "image": "/images/regions/gangtey-monastery.webp",
+    "title": "Gangtey Gompa Bhutan.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gangtey_Gompa_Bhutan.jpg",
+    "author": "Prof Ranga Sai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "image": "/images/regions/phobjikha-valley.webp",
+    "title": "Phobjikha valley.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Phobjikha_valley.jpg",
+    "author": "Kheng Singye Dorji (KSD)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 ]

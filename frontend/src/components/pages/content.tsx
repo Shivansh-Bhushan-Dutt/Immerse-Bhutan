@@ -104,7 +104,7 @@ export function ListingPage({ kind, category }: { kind: "destinations" | "journe
           <h2>
             {kind === "experiences"
               ? "Encounters, not attractions"
-              : "Four valleys, many worlds"}
+              : "Five valleys, many worlds"}
           </h2>
         </header>
         <div className={`listing-grid ${kind}`}>
